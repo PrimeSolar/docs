@@ -93,71 +93,39 @@
   </head>
 
   <body>
-    <noscript
-      >Full application functionality requires JavaScript to be
-      enabled.</noscript
-    >
+    <noscript class="short">
+      <p>Full application functionality requires JavaScript to be enabled.</p>
+    </noscript>
     <span id="mainResourceName" aria-hidden="true">Application</span>
     <span id="resourceName" aria-hidden="true">Real&Mate Application</span>
-    <span id="capitalizedResourceName" aria-hidden="true"
-      >Real&Mate Application</span
-    >
+    <span id="capitalizedResourceName" aria-hidden="true">
+      Real&Mate Application
+    </span>
 
     <header>
       <nav-links-api-ref></nav-links-api-ref>
-      <h1 class="title speak">
-        GET /realandmate/v1/Acts/Application.Reboot
-      </h1>
+      <h1 class="title speak">GET /realandmate/v1/Acts/Application.Reboot</h1>
     </header>
 
     <main>
       <p class="center speak">Reboots Real&Mate.</p>
       <hr />
-      <ul id="toc">
-        <li>
-          <a href="#request-example" title="Request Example">
-            <t-request-example></t-request-example>
-          </a>
-        </li>
-        <li>
-          <a href="#response-codes" title="Response Codes">
-            <t-response-codes></t-response-codes>
-          </a>
-        </li>
-      </ul>
+      <nav id="toc"></nav>
 
       <section id="request-example">
-        <h2 class="speak">
-          <t-request-example></t-request-example>
-        </h2>
-        <!-- prettier-ignore -->
-        <p>To use this API method, send the GET request. Below is an example of how to call the API:</p>
-        <!-- prettier-ignore -->
+        <p>
+          To use this API method, send the GET request. Below is an example of
+          how to call the API:
+        </p>
         <codeblock>
-  GET https://example.com/realandmate/v1/Acts/Application.Reboot
+          <pre>
+GET https://example.com/realandmate/v1/Acts/Application.Reboot
+</pre
+          >
         </codeblock>
       </section>
 
-      <section id="response-codes">
-        <h2>
-          <t-response-codes></t-response-codes>
-        </h2>
-        <table>
-          <colgroup class="rc-colgroup">
-            <col span="1" />
-            <col span="1" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Code</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr id="sc-204"></tr>
-          </tbody>
-        </table>
-      </section>
+      <section class="204 404" id="response-codes"></section>
     </main>
 
     <div id="footerContainer"></div>
@@ -188,10 +156,6 @@
     <script
       type="text/javascript"
       src="../../../scripts/editor-mode-min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="../../../scripts/meta-tags-min.js"
     ></script>
     <script
       type="text/javascript"

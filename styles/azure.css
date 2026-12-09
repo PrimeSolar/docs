@@ -510,12 +510,14 @@ footer {
   position: absolute; /* Set the position for the element. */
   text-align: center; /* Align the text within the element. */
   width: 100%; /* Set the width of the element. */
+  height: 80px;
 }
 
 footer p,
 footerLowerLC p,
 footerLowerMC p {
   margin: 21px 0px; /* Set the thickness for the margin area of the element. */
+  line-height: 1.9;
 }
 
 footer a {
@@ -1606,18 +1608,19 @@ h1.title {
 }
 
 .to-top.active {
-  bottom: 141px; /* Position the element relative to the bottom edge of its nearest positioned ancestor. */
+  bottom: 80px; /* Position the element relative to the bottom edge of its nearest positioned ancestor. */
   pointer-events: auto; /* Control the element's response to pointer events. */
   opacity: 1; /* Set the opacity of the element. */
 }
 
 .w3c {
   border: 0;
-  display: block; /* Specify the display behavior of the element. */
   height: 30px; /* Set the height of the element. */
   margin: 1em 0 1em auto; /* Set the thickness for the margin area of the element. */
   right: 0; /* Position the element relative to the right edge of its nearest positioned ancestor. */
   width: 100%; /* Set the width of the element. */
+  display: flex; /* Specify the display behavior of the element. */
+  justify-content: end;
 }
 
 .response-codes col:nth-of-type(1) {
@@ -2017,25 +2020,16 @@ nav-links-doc-main-page a {
   text-decoration: underline; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
 }
 
-.w3c-img {
-  position: absolute; /* Set the position for the element. */
-  right: 10vw; /* Position the element relative to the right edge of its nearest positioned ancestor. */
-}
-
-.w3c-img > img {
-  width: 77px; /* Set the width of the element. */
-  height: auto; /* Set the height of the element. */
-}
-
 .w3c-text {
-  position: absolute; /* Set the position for the element. */
-  display: inline-block; /* Specify the display behavior of the element. */
+  /* position: absolute; Set the position for the element.
+  display: inline-block; Specify the display behavior of the element.
   right: calc(
     10vw + 77px
-  ); /* Position the element relative to the right edge of its nearest positioned ancestor. */
+  ); Position the element relative to the right edge of its nearest positioned ancestor. */
   font-size: 14px; /* Set the font size for the text of the element. */
   color: #318ce7; /* Set the color for the text of the element. */
   text-decoration: none; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
+  align-content: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

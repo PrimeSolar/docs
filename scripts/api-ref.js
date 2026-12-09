@@ -33,8 +33,10 @@ customElements.define(
 ); /** Define a custom element dt-activity-logs and assign it a class DtActivityLogs. */
 
 /**
- * The script includes detailed comments
- * to support stakeholders with varying JS knowledge.
+ * The script includes detailed commentaries
+ * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+ * to show intentional logic decisions,
+ * and to improve maintainability.
  */
 class DdActivityLogs extends HTMLElement {
   /** Declare a class DdActivityLogs that defines a type of logic for a custom element. */
@@ -1717,14 +1719,17 @@ customElements.define(
 
 /** plan_price API parameter. */
 class DtPlanPrice extends HTMLElement {
-  // Declare a class DtPlanPrice that defines a type of logic for a custom element. */
+  /** Declare a class DtPlanPrice that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
     plan_price <da-number/>
     `;
   }
 }
-customElements.define("dt-plan-price", DtPlanPrice); // Define a custom element dt-plan-price and assign it a class DtPlanPrice. */
+customElements.define(
+  "dt-plan-price",
+  DtPlanPrice
+); /** Define a custom element dt-plan-price and assign it a class DtPlanPrice. */
 
 class DdPlanPrice extends HTMLElement {
   /** Declare a class DdPlanPrice that defines a type of logic for a custom element. */
@@ -1734,7 +1739,10 @@ class DdPlanPrice extends HTMLElement {
     `;
   }
 }
-customElements.define("dd-plan-price", DdPlanPrice); // Define a custom element dd-plan-price and assign it a class DdPlanPrice. */
+customElements.define(
+  "dd-plan-price",
+  DdPlanPrice
+); /** Define a custom element dd-plan-price and assign it a class DdPlanPrice. */
 
 /** plans API parameter. */
 class DtPlans extends HTMLElement {
@@ -2294,7 +2302,7 @@ customElements.define(
 ); /** Define a custom element dt-show-plans-modal-window-repeat-after and assign it a class DtShowPlansModalWindowRepeatAfter. */
 
 class DdShowPlansModalWindowRepeatAfter extends HTMLElement {
-  // Declare a class DdShowPlansModalWindowRepeatAfter that defines a type of logic for a custom element. */
+  /** Declare a class DdShowPlansModalWindowRepeatAfter that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
     The number of days after that the subscription plans modal window should be displayed again. Default: <code>30</code>.<br/>Example: <code>777</code>.
@@ -2690,6 +2698,24 @@ document.querySelectorAll("*").forEach((el) => {
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+/** Table of Contents. */
+const toc = document.querySelector("#toc");
+if (toc) {
+  toc.appendChild(document.createElement("ul"));
+  const mainSections = document.querySelectorAll("main section");
+  mainSections.forEach((section) => {
+    toc
+      .querySelector("ul")
+      .insertAdjacentHTML("beforeend", `<li id="li-${section.id}"></li>`);
+  });
+  if (!mainSections.length) {
+    toc.style.display = "none";
+  }
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 /** Titles. */
 
 /** HTTP Code: 200. */
@@ -2706,6 +2732,74 @@ customElements.define(
   THTTPCode200
 ); /** Define a custom element t-http-code-200 and assign it a class THTTPCode200. */
 
+/** Request headers. */
+class TRequestHeaders extends HTMLElement {
+  /** Declare a class TRequestHeaders that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+    Request Headers
+    `;
+  }
+}
+customElements.define(
+  "t-request-headers",
+  TRequestHeaders
+); /** Define a custom element t-request-headers and assign it a class TRequestHeaders. */
+
+class LiRequestHeaders extends HTMLElement {
+  /** Declare a class LiRequestHeaders that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<a href="#request-headers" title="Navigate to the Request Headers Section">
+  <t-request-headers></t-request-headers>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-request-headers",
+  LiRequestHeaders
+); /** Define a custom element t-request-headers and assign it a class LiRequestHeaders. */
+
+const liRequestHeaders = document.querySelector("#li-request-headers");
+if (liRequestHeaders) {
+  liRequestHeaders.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-request-headers")
+  );
+}
+
+class RequestHeadersHeading extends HTMLElement {
+  /** Declare a class RequestHeadersHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="request-headers-heading">
+  <t-request-headers></t-request-headers>
+</h2>
+    `;
+  }
+}
+customElements.define(
+  "request-headers-heading",
+  RequestHeadersHeading
+); /** Define a custom element t-request-headers and assign it a class RequestHeadersHeading. */
+
+const requestHeaders = document.querySelector("#request-headers");
+if (requestHeaders) {
+  requestHeaders.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("request-headers-heading")
+  );
+}
+
+const hRequestHeaders = document.querySelector("#request-headers h2");
+if (hRequestHeaders) {
+  requestHeaders.setAttribute("aria-labelledby", hRequestHeaders.id);
+  const p = document.createElement("p");
+  p.textContent = "Headers applicable when calling this route.";
+  hRequestHeaders.insertAdjacentElement("afterend", p);
+}
+
 /** Request body. */
 class TRequestBody extends HTMLElement {
   /** Declare a class TRequestBody that defines a type of logic for a custom element. */
@@ -2715,11 +2809,69 @@ class TRequestBody extends HTMLElement {
     `;
   }
 }
-customElements.define("t-request-body", TRequestBody); // Define a custom element t-request-body and assign it a class TRequestBody. */
+customElements.define(
+  "t-request-body",
+  TRequestBody
+); /** Define a custom element t-request-body and assign it a class TRequestBody. */
 
-// Request example. */
+class LiRequestBody extends HTMLElement {
+  /** Declare a class LiRequestBody that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<a href="#request-body" title="Navigate to the Request Body Section">
+  <t-request-body></t-request-body>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-request-body",
+  LiRequestBody
+); /** Define a custom element t-request-body and assign it a class LiRequestBody. */
+
+const liRequestBody = document.querySelector("#li-request-body");
+if (liRequestBody) {
+  liRequestBody.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-request-body")
+  );
+}
+
+class RequestBodyHeading extends HTMLElement {
+  /** Declare a class RequestBodyHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="request-body-heading">
+  <t-request-body></t-request-body>
+</h2>
+    `;
+  }
+}
+customElements.define(
+  "request-body-heading",
+  RequestBodyHeading
+); /** Define a custom element t-request-headers and assign it a class RequestBodyHeading. */
+
+const requestBody = document.querySelector("#request-body");
+if (requestBody) {
+  requestBody.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("request-body-heading")
+  );
+}
+
+const hRequestBody = document.querySelector("#request-body h2");
+if (hRequestBody) {
+  requestBody.setAttribute("aria-labelledby", hRequestBody.id);
+  const p = document.createElement("p");
+  p.textContent =
+    "The structure and meaning of the data submitted to this route.";
+  hRequestBody.insertAdjacentElement("afterend", p);
+}
+
+/** Request example. */
 class TRequestExample extends HTMLElement {
-  // Declare a class TRequestExample that defines a type of logic for a custom element. */
+  /** Declare a class TRequestExample that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
     Request Example
@@ -2731,19 +2883,59 @@ customElements.define(
   TRequestExample
 ); /** Define a custom element t-request-example and assign it a class TRequestExample. */
 
-// Request headers. */
-class TRequestHeaders extends HTMLElement {
-  // Declare a class TRequestHeaders that defines a type of logic for a custom element. */
+class LiRequestExample extends HTMLElement {
+  /** Declare a class LiRequestExample that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML = `
-    Request Headers
+<a href="#request-example" title="Navigate to the Request Example Section">
+  <t-request-example></t-request-example>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-request-example",
+  LiRequestExample
+); /** Define a custom element t-request-example and assign it a class LiRequestExample. */
+
+const liRequestExample = document.querySelector("#li-request-example");
+if (liRequestExample) {
+  liRequestExample.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-request-example")
+  );
+}
+
+class RequestExampleHeading extends HTMLElement {
+  /** Declare a class RequestExampleHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="request-example-heading">
+  <t-request-example></t-request-example>
+</h2>
     `;
   }
 }
 customElements.define(
-  "t-request-headers",
-  TRequestHeaders
-); /** Define a custom element t-request-headers and assign it a class TRequestHeaders. */
+  "request-example-heading",
+  RequestExampleHeading
+); /** Define a custom element t-request-headers and assign it a class RequestExampleHeading. */
+
+const requestExample = document.querySelector("#request-example");
+if (requestExample) {
+  requestExample.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("request-example-heading")
+  );
+}
+
+const hRequestExample = document.querySelector("#request-example h2");
+if (hRequestExample) {
+  requestExample.setAttribute("aria-labelledby", hRequestExample.id);
+  const p = document.createElement("p");
+  p.textContent = "A representative request showing how to call this route.";
+  hRequestExample.insertAdjacentElement("afterend", p);
+}
 
 /** Response body. */
 class TResponseBody extends HTMLElement {
@@ -2759,19 +2951,60 @@ customElements.define(
   TResponseBody
 ); /** Define a custom element t-response-body and assign it a class TResponseBody. */
 
-/** Response codes. */
-class TResponseCodes extends HTMLElement {
-  /** Declare a class TResponseCodes that defines a type of logic for a custom element. */
+class LiResponseBody extends HTMLElement {
+  /** Declare a class LiResponseBody that defines a type of logic for a custom element. */
   connectedCallback() {
-    this.innerHTML += `
-    Response Codes
+    this.innerHTML = `
+<a href="#response-body" title="Navigate to the Response Body Section">
+  <t-response-body></t-response-body>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-response-body",
+  LiResponseBody
+); /** Define a custom element t-response-body and assign it a class LiResponseBody. */
+
+const liResponseBody = document.querySelector("#li-response-body");
+if (liResponseBody) {
+  liResponseBody.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-response-body")
+  );
+}
+
+class ResponseBodyHeading extends HTMLElement {
+  /** Declare a class ResponseBodyHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="response-body-heading">
+  <t-response-body></t-response-body>
+</h2>
     `;
   }
 }
 customElements.define(
-  "t-response-codes",
-  TResponseCodes
-); /** Define a custom element t-response-codes and assign it a class TResponseCodes. */
+  "response-body-heading",
+  ResponseBodyHeading
+); /** Define a custom element t-response-body and assign it a class ResponseBodyHeading. */
+
+const responseBody = document.querySelector("#response-body");
+if (responseBody) {
+  responseBody.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("response-body-heading")
+  );
+}
+
+const hResponseBody = document.querySelector("#response-body h2");
+if (hResponseBody) {
+  responseBody.setAttribute("aria-labelledby", hResponseBody.id);
+  const p = document.createElement("p");
+  p.textContent =
+    "The structure and meaning of the data returned by this route.";
+  hResponseBody.insertAdjacentElement("afterend", p);
+}
 
 /** Response example. */
 class TResponseExample extends HTMLElement {
@@ -2787,183 +3020,347 @@ customElements.define(
   TResponseExample
 ); /** Define a custom element t-response-example and assign it a class TResponseExample. */
 
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+class LiResponseExample extends HTMLElement {
+  /** Declare a class LiResponseExample that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<a href="#response-example" title="Navigate to the Response Example Section">
+  <t-response-example></t-response-example>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-response-example",
+  LiResponseExample
+); /** Define a custom element t-response-example and assign it a class LiResponseExample. */
 
-/** DAta types. */
+const liResponseExample = document.querySelector("#li-response-example");
+if (liResponseExample) {
+  liResponseExample.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-response-example")
+  );
+}
 
-/** array[bigint]. */
-class DtArrayBigint extends HTMLElement {
-  /** Declare a class DtArrayBigint that defines a type of logic for a custom element. */
+class ResponseExampleHeading extends HTMLElement {
+  /** Declare a class ResponseExampleHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="response-example-heading">
+  <t-response-example></t-response-example>
+</h2>
+    `;
+  }
+}
+customElements.define(
+  "response-example-heading",
+  ResponseExampleHeading
+); /** Define a custom element t-response-example and assign it a class ResponseExampleHeading. */
+
+const responseExample = document.querySelector("#response-example");
+if (responseExample) {
+  responseExample.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("response-example-heading")
+  );
+}
+
+const hResponseExample = document.querySelector("#response-example h2");
+if (hResponseExample) {
+  responseExample.setAttribute("aria-labelledby", hResponseExample.id);
+  const p = document.createElement("p");
+  p.textContent =
+    "A representative response illustrating the returned payload.";
+  hResponseExample.insertAdjacentElement("afterend", p);
+}
+
+/** Response codes. */
+class TResponseCodes extends HTMLElement {
+  /** Declare a class TResponseCodes that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
+    Response Codes
+    `;
+  }
+}
+customElements.define(
+  "t-response-codes",
+  TResponseCodes
+); /** Define a custom element t-response-codes and assign it a class TResponseCodes. */
+
+class LiResponseCodes extends HTMLElement {
+  /** Declare a class LiResponseCodes that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<a href="#response-codes" title="Navigate to the Response Codes Section">
+  <t-response-codes></t-response-codes>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-response-codes",
+  LiResponseCodes
+); /** Define a custom element t-response-codes and assign it a class LiResponseCodes. */
+
+const liResponseCodes = document.querySelector("#li-response-codes");
+if (liResponseCodes) {
+  liResponseCodes.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-response-codes")
+  );
+}
+
+class ResponseCodeHeading extends HTMLElement {
+  /** Declare a class ResponseCodeHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="response-codes-heading">
+  <t-response-codes></t-response-codes>
+</h2>
+    `;
+  }
+}
+customElements.define(
+  "response-code-heading",
+  ResponseCodeHeading
+); /** Define a custom element t-response-codes and assign it a class ResponseCodeHeading. */
+
+const responseCodes = document.querySelector("#response-codes");
+if (responseCodes) {
+  responseCodes.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("response-code-heading")
+  );
+
+  const hResponseCodes = document.querySelector("#response-codes h2");
+  const p = document.createElement("p");
+  if (hResponseCodes) {
+    responseCodes.setAttribute("aria-labelledby", hResponseCodes.id);
+    p.textContent =
+      "HTTP status codes this route can return and their operational meaning.";
+    hResponseCodes.insertAdjacentElement("afterend", p);
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  /** Data types. */
+
+  /** array[bigint]. */
+  class DtArrayBigint extends HTMLElement {
+    /** Declare a class DtArrayBigint that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>array[bigint]</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-arraybigint",
-  DtArrayBigint
-); /** Define a custom element da-arraybigint and assign it a class DtArrayBigint. */
+  customElements.define(
+    "da-arraybigint",
+    DtArrayBigint
+  ); /** Define a custom element da-arraybigint and assign it a class DtArrayBigint. */
 
-/** array[date]. */
-class DtArrayDate extends HTMLElement {
-  /** Declare a class DtArrayDate that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** array[date]. */
+  class DtArrayDate extends HTMLElement {
+    /** Declare a class DtArrayDate that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>array[date]</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-arraydate",
-  DtArrayDate
-); /** Define a custom element da-arraydate and assign it a class DtArrayDate. */
+  customElements.define(
+    "da-arraydate",
+    DtArrayDate
+  ); /** Define a custom element da-arraydate and assign it a class DtArrayDate. */
 
-/** array[number]. */
-class DtArrayNumber extends HTMLElement {
-  /** Declare a class DtArrayNumber that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** array[number]. */
+  class DtArrayNumber extends HTMLElement {
+    /** Declare a class DtArrayNumber that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>array[number]</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-arraynumber",
-  DtArrayNumber
-); /** Define a custom element da-arraynumber and assign it a class DtArrayNumber. */
+  customElements.define(
+    "da-arraynumber",
+    DtArrayNumber
+  ); /** Define a custom element da-arraynumber and assign it a class DtArrayNumber. */
 
-/** array[object]. */
-class DtArrayObject extends HTMLElement {
-  /** Declare a class DtArrayObject that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** array[object]. */
+  class DtArrayObject extends HTMLElement {
+    /** Declare a class DtArrayObject that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>array[object]</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-arrayobject",
-  DtArrayObject
-); /** Define a custom element da-arrayobject and assign it a class DtArrayObject */
+  customElements.define(
+    "da-arrayobject",
+    DtArrayObject
+  ); /** Define a custom element da-arrayobject and assign it a class DtArrayObject */
 
-/** array[string] */
-class DtArrayString extends HTMLElement {
-  /** Declare a class DtArrayString that defines a type of logic for a custom element */
-  connectedCallback() {
-    this.innerHTML += `
+  /** array[string] */
+  class DtArrayString extends HTMLElement {
+    /** Declare a class DtArrayString that defines a type of logic for a custom element */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>array[string]</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-arraystring",
-  DtArrayString
-); /** Define a custom element da-arraystring and assign it a class DtArrayString. */
+  customElements.define(
+    "da-arraystring",
+    DtArrayString
+  ); /** Define a custom element da-arraystring and assign it a class DtArrayString. */
 
-/** bigint. */
-class DtBigint extends HTMLElement {
-  /** Declare a class DtBigint that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** bigint. */
+  class DtBigint extends HTMLElement {
+    /** Declare a class DtBigint that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>bigint</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-bigint",
-  DtBigint
-); /** Define a custom element da-bigint and assign it a class DtBigint. */
+  customElements.define(
+    "da-bigint",
+    DtBigint
+  ); /** Define a custom element da-bigint and assign it a class DtBigint. */
 
-/** boolean. */
-class DtBoolean extends HTMLElement {
-  /** Declare a class DtBoolean that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** boolean. */
+  class DtBoolean extends HTMLElement {
+    /** Declare a class DtBoolean that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>boolean</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-boolean",
-  DtBoolean
-); /** Define a custom element da-boolean and assign it a class DtBoolean. */
+  customElements.define(
+    "da-boolean",
+    DtBoolean
+  ); /** Define a custom element da-boolean and assign it a class DtBoolean. */
 
-/** date. */
-class DtDate extends HTMLElement {
-  /** Declare a class DtDate that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** date. */
+  class DtDate extends HTMLElement {
+    /** Declare a class DtDate that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>date</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-date",
-  DtDate
-); /** Define a custom element da-date and assign it a class DtDate. */
+  customElements.define(
+    "da-date",
+    DtDate
+  ); /** Define a custom element da-date and assign it a class DtDate. */
 
-/** datetime. */
-class DtDateTime extends HTMLElement {
-  /** Declare a class DtDateTime that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** datetime. */
+  class DtDateTime extends HTMLElement {
+    /** Declare a class DtDateTime that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>datetime</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-datetime",
-  DtDateTime
-); /** Define a custom element da-datetime and assign it a class DtDateTime. */
+  customElements.define(
+    "da-datetime",
+    DtDateTime
+  ); /** Define a custom element da-datetime and assign it a class DtDateTime. */
 
-/** number. */
-class DtNumber extends HTMLElement {
-  /** Declare a class DtNumber that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** number. */
+  class DtNumber extends HTMLElement {
+    /** Declare a class DtNumber that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>number</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-number",
-  DtNumber
-); /** Define a custom element da-number and assign it a class DtNumber. */
+  customElements.define(
+    "da-number",
+    DtNumber
+  ); /** Define a custom element da-number and assign it a class DtNumber. */
 
-/** object. */
-class DtObject extends HTMLElement {
-  /** Declare a class DtObject that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** object. */
+  class DtObject extends HTMLElement {
+    /** Declare a class DtObject that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>object</dataType>
     `;
+    }
   }
-}
-customElements.define(
-  "da-object",
-  DtObject
-); /** Define a custom element da-object and assign it a class DtObject. */
+  customElements.define(
+    "da-object",
+    DtObject
+  ); /** Define a custom element da-object and assign it a class DtObject. */
 
-/** string. */
-class DtString extends HTMLElement {
-  /** Declare a class DtString that defines a type of logic for a custom element. */
-  connectedCallback() {
-    this.innerHTML += `
+  /** string. */
+  class DtString extends HTMLElement {
+    /** Declare a class DtString that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML += `
     <dataType>string</dataType>
     `;
+    }
+  }
+  customElements.define(
+    "da-string",
+    DtString
+  ); /** Define a custom element da-string and assign it a class DtString. */
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  /** Response Codes. */
+
+  /** Table. */
+
+  responseCodes.insertAdjacentHTML(
+    "beforeend",
+    `
+  <table class="response-codes">
+    <colgroup>
+      <col span="1" />
+      <col span="1" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  `
+  );
+
+  const responseCodeClassList = responseCodes.classList;
+  responseCodeClassList.forEach((className) => {
+    document
+      .querySelector("#response-codes tbody")
+      .insertAdjacentHTML("beforeend", `<tr id="sc-${className}"></tr>`);
+  });
+  if (!responseCodeClassList.length) {
+    p.textContent = "";
+    p.insertAdjacentHTML(
+      "afterbegin",
+      `<span>Response codes for this route are being documented and will be available soon.
+      In the meantime, see <a href="https://www.rfc-editor.org/info/rfc9110/#section-15"
+      target="_blank" rel="noopener noreferrer"
+      >the common response code reference for standard HTTP status meanings</a>.</span>`
+    );
+    document.querySelector("#response-codes table").style.display = "none";
   }
 }
-customElements.define(
-  "da-string",
-  DtString
-); /** Define a custom element da-string and assign it a class DtString. */
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-/** Response Codes. */
 
 /** Column Rules. */
 
@@ -2981,7 +3378,7 @@ class Sc200Dsc extends HTMLElement {
   /** Declare a class Sc200Dsc that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/rfc/rfc2616#section-10.2.1" target="_blank">The request has succeeded.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.1" target="_blank" rel="noopener noreferrer">The request has succeeded.</a>
     `;
   }
 }
@@ -2997,10 +3394,39 @@ const sc200 =
 if (sc200) {
   sc200.innerHTML += `
       <td>
-        200
+        200 OK
       </td>
       <td class="cell-center">
         <sc-200-dsc></sc-200-dsc>
+      </td>
+    `;
+}
+
+/** 201. */
+class Sc201Dsc extends HTMLElement {
+  /** Declare a class Sc201Dsc that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML += `
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.2" target="_blank" rel="noopener noreferrer">The request has been fulfilled and resulted in a new resource being created.</a>
+    `;
+  }
+}
+customElements.define(
+  "sc-201-dsc",
+  Sc201Dsc
+); /** Define a custom element sc-201-dsc and assign it a class Sc201Dsc. */
+
+const sc201 =
+  document.getElementById(
+    "sc-201"
+  ); /** Select an element with an identifier sc-201. */
+if (sc201) {
+  sc201.innerHTML += `
+      <td>
+        201 Created
+      </td>
+      <td class="cell-center">
+        <sc-201-dsc></sc-201-dsc>
       </td>
     `;
 }
@@ -3009,7 +3435,7 @@ if (sc200) {
 class Sc204Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/rfc/rfc2616#section-10.2.5" target="_blank">The request was completed successfully,<br />there is no additional content to send.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.5" target="_blank" rel="noopener noreferrer">The request was completed successfully,<br />there is no additional content to send.</a>
     `;
   }
 }
@@ -3019,7 +3445,7 @@ const sc204 = document.getElementById("sc-204");
 if (sc204) {
   sc204.innerHTML += `
       <td>
-        204
+        204 No Content
       </td>
       <td class="cell-center">
         <sc-204-dsc></sc-204-dsc>
@@ -3031,7 +3457,7 @@ if (sc204) {
 class Sc400Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/rfc/rfc7231#section-6.5.1" target="_blank">The server cannot process the request<br />
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.1" target="_blank" rel="noopener noreferrer">The server cannot process the request<br />
     because a client error has been detected.</a>
     `;
   }
@@ -3042,7 +3468,7 @@ const sc400 = document.getElementById("sc-400");
 if (sc400) {
   sc400.innerHTML += `
       <td>
-        400
+        400 Bad Request
       </td>
       <td class="cell-center">
         <sc-400-dsc></sc-400-dsc>
@@ -3054,7 +3480,7 @@ if (sc400) {
 class Sc403Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/rfc/rfc7231#section-6.5.3" target="_blank">The server understood the request<br />
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.4" target="_blank" rel="noopener noreferrer">The server understood the request<br />
     and does not authorize it.</a>
     `;
   }
@@ -3065,7 +3491,7 @@ const sc403 = document.getElementById("sc-403");
 if (sc403) {
   sc403.innerHTML += `
       <td>
-        403
+        403 Forbidden
       </td>
       <td class="cell-center">
         <sc-403-dsc></sc-403-dsc>
@@ -3077,7 +3503,7 @@ if (sc403) {
 class Sc404Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/rfc/rfc2616#section-10.4.5" target="_blank">The server cannot find the requested resource.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.5" target="_blank" rel="noopener noreferrer">The server cannot find the requested resource or route.</a>
     `;
   }
 }
@@ -3087,7 +3513,7 @@ const sc404 = document.getElementById("sc-404");
 if (sc404) {
   sc404.innerHTML += `
       <td>
-        404
+        404 Not Found
       </td>
       <td class="cell-center">
         <sc-404-dsc></sc-404-dsc>
@@ -3099,7 +3525,8 @@ if (sc404) {
 class Sc500Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/rfc/rfc2616#section-10.5.1" target="_blank">Internal server error.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.6.1" target="_blank" rel="noopener noreferrer">The server encountered an unexpected condition which prevented it
+   from fulfilling the request.</a>
     `;
   }
 }
@@ -3109,7 +3536,7 @@ const sc500 = document.getElementById("sc-500");
 if (sc500) {
   sc500.innerHTML += `
       <td>
-        500
+        500 Internal Server Error
       </td>
       <td class="cell-center">
         <sc-500-dsc></sc-500-dsc>

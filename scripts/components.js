@@ -16,8 +16,8 @@
  * For inquiries about collaboration, usage outside exploratory purposes, or permissions, please contact: hypervisor7@pm.me
  */
 
-/** The Scroll to Top Button. */
-class ScrollToTop extends HTMLElement {
+/** The "Back to top" button. */
+class BackToTop extends HTMLElement {
   /**
    * The script includes detailed commentaries
    * to support stakeholders with varying levels of JS (JavaScript) knowledge,
@@ -28,7 +28,7 @@ class ScrollToTop extends HTMLElement {
     this.insertAdjacentHTML(
       "beforeend",
       `
-    <a class="to-top" aria-label="Scroll to top" title="Scroll to top">
+    <a class="to-top" aria-label="Back to top" title="Back to top">
       <svg width="45px" height="45px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="12" cy="12" r="11.5" fill="none" stroke="#ffffff" stroke-width="1"/>
         <path d="M6 15L12 9L18 15" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -43,11 +43,11 @@ class ScrollToTop extends HTMLElement {
     });
   }
 }
-customElements.define("scroll-to-top-button", ScrollToTop);
+customElements.define("back-to-top-button", BackToTop);
 
 document
   .querySelector("body")
-  .appendChild(document.createElement("scroll-to-top-button"));
+  .appendChild(document.createElement("back-to-top-button"));
 
 const toTop = document.querySelector(".to-top");
 window.addEventListener("scroll", () => {

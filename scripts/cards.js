@@ -21,8 +21,10 @@
 
 document.getElementById("cards").onmousemove = (e) => {
   /**
-   * The script includes detailed comments
-   * to support stakeholders with varying JS knowledge.
+   * The script includes detailed commentaries
+   * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+   * to show intentional logic decisions,
+   * and to improve maintainability.
    */
   for (const card of document.getElementsByClassName("card")) {
     const rect = card.getBoundingClientRect(),

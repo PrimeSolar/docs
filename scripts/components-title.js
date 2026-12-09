@@ -18,8 +18,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   /**
-   * The script includes detailed comments
-   * to support stakeholders with varying JS knowledge.
+   * The script includes detailed commentaries
+   * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+   * to show intentional logic decisions,
+   * and to improve maintainability.
    */
   /** Buttons. */
 
@@ -211,6 +213,58 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   customElements.define("nav-links-doc-main-page", NavLinksDocMainPage);
 
+  /** Table of Contents. */
+  class TTableOfContents extends HTMLElement {
+    /** Declare a class TTableOfContents that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML = `
+    Table of Contents
+    `;
+    }
+  }
+  customElements.define(
+    "t-table-of-contents",
+    TTableOfContents
+  ); /** Define a custom element t-request-headers and assign it a class TTableOfContents. */
+
+  class TTableOfContentsHeading extends HTMLElement {
+    /** Declare a class TTableOfContentsHeading that defines a type of logic for a custom element. */
+    connectedCallback() {
+      this.innerHTML = `
+<h2 class="speak" id="table-of-contents-heading">
+  <t-table-of-contents></t-table-of-contents>
+</h2>
+    `;
+    }
+  }
+  customElements.define(
+    "table-of-contents-heading",
+    TTableOfContentsHeading
+  ); /** Define a custom element t-request-headers and assign it a class TTableOfContentsHeading. */
+
+  const tableOfContents = document.querySelector("#toc");
+  if (tableOfContents) {
+    tableOfContents.insertAdjacentElement(
+      "afterbegin",
+      document.createElement("table-of-contents-heading")
+    );
+  }
+
+  const tableOfContentsSummary = document.querySelector(".toc-summary");
+  if (tableOfContentsSummary) {
+    tableOfContentsSummary.textContent = "Table of Contents";
+  }
+
+  const navToc = document.querySelector("nav:has(#toc)");
+  if (navToc) {
+    navToc.setAttribute("aria-label", "Table of Contents");
+  }
+
+  const navTocDetails = document.querySelector("nav:has(.toc-details)");
+  if (navTocDetails) {
+    navTocDetails.setAttribute("aria-label", "Table of Contents");
+  }
+
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -228,11 +282,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "beforeend",
       `
     <h1 class="title">${greetings}</h1>
-      <h1>
+      <h2>
         <span class="title">
           Welcome to the Real<span id="amp">&</span>Mate Documentation!
         </span>
-      </h1>
+      </h2>
     <logo-img></logo-img>
   `
     );

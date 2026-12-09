@@ -17,20 +17,23 @@ root {
   color-scheme: light dark;
 }
 
-/* The style sheet includes detailed property comments
-to support stakeholders with varying CSS knowledge. */
+/* The style sheet includes detailed property commentaries
+to support stakeholders with varying levels of CSS knowledge, to show intentional design decisions,
+and to improve maintainability. */
 :root {
   --primary-color: #0088ff; /* Set the primary color. */
   --secondary-color: #0099ff; /* Set the secondary color. */
   --text-color: #373737; /* Set the color for the text. */
   --background-color: #eeeeee; /* Set the color for the background. */
   --border-color: #bbbbbb; /* Set the color for the borders. */
-  --font-family: Verdana, sans-serif; /* Set the font family for the text of the element to "Verdana" and sans-serif. */
+  --font-family: Verdana, sans-serif; /* Set the font family for the text of the element. */
 }
 
 a {
   text-decoration: none; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
-  line-height: 150%; /* Set the vertical spacing between lines of text. */
+  line-height: 1.5; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
 }
 
 a-comment {
@@ -38,14 +41,16 @@ a-comment {
     --primary-color
   ); /* Set the color for the background of the element. */
   border: 2px solid var(--border-color); /* Set the width, the style, and the color of the element border. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   display: none; /* Specify the display behavior of the element. */
   font-size: 11.25px; /* Set the font size for the text of the element. */
   font-family: var(
     --font-family
-  ); /* Set the font family for the text of the element to "Verdana" and sans-serif. */
+  ); /* Set the font family for the text of the element. */
   font-weight: normal; /* Set the font weight of the text the element. */
-  line-height: 1.5; /* Set the vertical spacing between lines of text. */
+  line-height: 1.5; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
   margin: 0; /* Set the thickness for the margin area of the element. */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
   padding-right: 4px; /* Set the thickness for the right padding area of the element. */
@@ -56,6 +61,7 @@ a-comment {
   text-shadow: 2px 2px 5px var(--secondary-color); /* Apply a shadow to the element text. */
   -webkit-box-shadow: 0 7px 7px -7px #000000;
   box-shadow: 0 7px 7px -7px #000000;
+
   -webkit-transform: translate(
     -25px,
     0
@@ -65,8 +71,10 @@ a-comment {
     -25px,
     0
   ); /* Standard syntax for modern browsers (widely supported). */
+
   white-space: pre-wrap; /* Preserve whitespace and wrap text of the element. */
   width: 115px; /* Set the width of the element. */
+
   /* Apply a border radius to round the element corners. */
   -webkit-border-radius: 5px; /* For older versions of Chrome and Safari. */
   -moz-border-radius: 5px; /* For older versions of Firefox. */
@@ -78,6 +86,7 @@ a-comment:hover {
   background-color: var(
     --secondary-color
   ); /* Set the color for the background of the element. */
+
   /* Set an effect of a transition for a comment. */
   -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
   -o-transition: 0.25s; /* For older versions of Opera. */
@@ -88,7 +97,7 @@ body {
   color: var(--text-color); /* Set the color for the text of the element. */
   font-family: var(
     --font-family
-  ); /* Set the font family for the text of the element to "Verdana" and sans-serif. */
+  ); /* Set the font family for the text of the element. */
   max-width: 80vw; /* Set the maximum width of the element. */
   height: 100%; /* Set the height of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
@@ -105,7 +114,7 @@ body {
 }
 
 main {
-  margin-bottom: 29px; /* Set the thickness for the margin area of the element. */
+  margin-bottom: 29px; /* Set the size for the bottom margin of the element. */
 }
 
 main > ul {
@@ -161,6 +170,14 @@ section > ul {
   list-style-type: inherit; /* Set the list style type for the element. */
 }
 
+section p {
+  display: inline-block;
+}
+
+section dd p {
+  display: block;
+}
+
 button {
   overflow: hidden; /* Set the visibility of content that exceeds the element's boundaries. */
 }
@@ -175,11 +192,13 @@ button:active {
 }
 
 code {
-  background-color: #333333; /* Set the color for the background of the element. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  background-color: #373737; /* Set the color for the background of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
   font-size: 100%; /* Set the font size for the text of the element. */
-  line-height: 150%; /* Set the vertical spacing between lines of text. */
+  line-height: 1.5; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
   padding-top: 4px; /* Set the thickness for the top padding area of the element. */
   padding-right: 4px; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 4px; /* Set the thickness for the bottom padding area of the element. */
@@ -201,11 +220,12 @@ codeblock {
   padding-right: 5px; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 5px; /* Set the thickness for the bottom padding area of the element. */
   padding-left: 5px; /* Set the thickness for the left padding area of the element. */
-  white-space: pre-wrap; /* Preserve whitespace and wrap text. */
   word-wrap: break-word; /* Allow breaking long words. */
   color: #318ce7; /* Set the color for the text of the element. */
   font-size: 100%; /* Set the font size for the text of the element. */
-  line-height: 150%; /* Set the vertical spacing between lines of text. */
+  line-height: 1.5; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
   font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: 5px; /* For older versions of Chrome and Safari. */
@@ -214,11 +234,15 @@ codeblock {
   border-radius: 5px; /* Standard property for border radius. */
 }
 
-/* A Copy button inside a Codeblock*/
+#request-example codeblock:first-of-type {
+  padding-left: 15px;
+}
+
+/* A copy button inside a codeblock. */
 codeblock > button {
   background-color: #318ce7; /* Set the color for the background of the element. */
   border: none;
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   cursor: pointer; /* Specify the type of cursor to be displayed when hovering over the element, indicating interactivity. */
   margin: 0; /* Set the thickness for the margin area of the element. */
   top: 0; /* Position the element relative to the top edge of its nearest positioned ancestor. */
@@ -241,6 +265,10 @@ codeblock > button {
   -moz-border-radius: 5px; /* For older versions of Firefox. */
   -o-border-radius: 5px; /* For older versions of Opera. */
   border-radius: 5px; /* Standard property for border radius. */
+}
+
+codeblock > pre {
+  white-space: pre-wrap;
 }
 
 comment-tag {
@@ -267,7 +295,7 @@ comment-tag {
   ); /* Standard syntax for modern browsers (widely supported). */
   -webkit-box-shadow: 0 1px 2px var(--border-color);
   box-shadow: 0 1px 2px var(--border-color);
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
   font-size: 14px; /* Set the font size for the text of the element. */
   font-weight: normal; /* Set the font weight for the text of the element. */
@@ -308,8 +336,8 @@ dataType {
   background-color: #4c8abd; /* Set the color for the background of the element. */
   -webkit-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
   box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
-  color: #ffffff; /* Set the color for the text of the element. */
-  font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the data type label to "Menlo", "Monaco", "Lucida Console", "Consolas", and monospace. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
+  font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
   font-size: 14px; /* Set the font size of the element. */
   margin: 0 0 0 7px; /* Set the thickness for the margin area of the element. */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
@@ -347,12 +375,11 @@ dd p {
 
 [dd-data] {
   display: block;
-  margin-bottom: 35px;
+  margin-bottom: 35px; /* Set the size for the bottom margin of the element. */
 }
 
 details {
   position: relative; /* Specify the positioning method for the element. */
-  text-align: center; /* Align the text within the element. */
 }
 
 details > p {
@@ -391,9 +418,7 @@ details > summary {
     #318ce7 100%
   ); /* Standard syntax for modern browsers (widely supported). */
   border: none;
-  -webkit-box-shadow: none;
-  box-shadow: none;
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   cursor: pointer; /* Specify the type of cursor to be displayed when hovering over the element, indicating interactivity. */
   display: block; /* Specify the display behavior of the element. */
   font-size: 25px; /* Set the font size for the text of the element. */
@@ -411,6 +436,10 @@ details > summary {
   -moz-border-radius: 5px; /* For older versions of Firefox. */
   -o-border-radius: 5px; /* For older versions of Opera. */
   border-radius: 5px; /* Standard property for border radius. */
+  /* Set an effect of a transition for the element. */
+  -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
+  -o-transition: 0.25s; /* For older versions of Opera. */
+  transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
 }
 
 @media (max-width: 430px) {
@@ -422,24 +451,20 @@ details > summary {
 details > summary:hover {
   -webkit-box-shadow: 1px 1px 2px var(--border-color);
   box-shadow: 1px 1px 2px var(--border-color);
-  /* Set an effect of a transition for the element. */
-  -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
-  -o-transition: 0.25s; /* For older versions of Opera. */
-  transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
 }
 
 details > ul {
-  font-size: 20px; /* Set the font size for the text of the element. */
-  list-style-type: none; /* Set the list style type for the element. */
   margin: 20px 0; /* Set the thickness for the margin area of the element. */
-  padding-top: 0; /* Set the thickness for the top padding area of the element. */
-  padding-right: 0; /* Set the thickness for the right padding area of the element. */
-  padding-bottom: 0; /* Set the thickness for the bottom padding area of the element. */
-  padding-left: 0; /* Set the thickness for the left padding area of the element. */
+  padding: 0; /* Set the thickness for the padding area of the element. */
+  font-size: 20px; /* Set the font size for the text of the element. */
+  list-style-type: none;
+  text-align: center;
 }
 
 dl {
-  line-height: 150%; /* Set the vertical spacing between lines of text. */
+  line-height: 1.5; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
   margin-bottom: 0; /* Set the size for the bottom margin of the element. */
 }
 
@@ -475,7 +500,7 @@ footer {
     #318ce7 100%
   ); /* Standard syntax for modern browsers (widely supported). */
   /* background: linear-gradient(90deg, #fff 5%, #007fff 30%, #007fff 70%, #fff 95%);. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   left: 0; /* Position the element relative to the left edge of its nearest positioned ancestor. */
   margin: 0; /* Set the thickness for the margin area of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
@@ -494,12 +519,12 @@ footerLowerMC p {
 }
 
 footer a {
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   text-decoration: underline; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
 }
 
 footer a:visited {
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
 }
 
 #bmc-button {
@@ -508,7 +533,7 @@ footer a:visited {
   height: 24px; /* Set the height of the element. */
   margin: 20px auto; /* Set the thickness for the margin area of the element. */
   background-color: #ff843f !important; /* Set the color for the background of the element. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-family: "Cookie", cursive; /* Set the font family for the text of the element. */
   font-weight: bold; /* Set the font weight for the text of the element. */
   text-decoration: none; /* Set the decoration for the text of the element. */
@@ -558,7 +583,7 @@ footerLowerLC {
   ); /* Standard syntax for modern browsers (widely supported). */
   /* background: linear-gradient(90deg, #fff 5%, #007fff 30%, #007fff 70%, #fff 95%);. */
   bottom: 0; /* Position the element relative to the bottom edge of its nearest positioned ancestor. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   left: 0; /* Position the element relative to the left edge of its nearest positioned ancestor. */
   margin: 0; /* Set the thickness for the margin area of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
@@ -571,12 +596,12 @@ footerLowerLC {
 }
 
 footerLowerMC a {
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   text-decoration: underline; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
 }
 
 footerLowerMC a:visited {
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
 }
 
 @media (max-width: 1250px) {
@@ -609,7 +634,7 @@ footerLowerMC {
     #318ce7 100%
   ); /* Standard syntax for modern browsers (widely supported). */
   /* background: linear-gradient(90deg, #fff 5%, #007fff 30%, #007fff 70%, #fff 95%);. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   left: 0; /* Position the element relative to the left edge of its nearest positioned ancestor. */
   margin: 0; /* Set the thickness for the margin area of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
@@ -622,11 +647,11 @@ footerLowerMC {
 }
 
 footerLowerLC a {
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
 }
 
 footerLowerLC a:visited {
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
 }
 
 h1,
@@ -639,6 +664,10 @@ h6 {
   margin-top: 25px; /* Set the size for the top margin of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
   word-wrap: break-word; /* Allow breaking long words. */
+}
+
+h2:has(.title) {
+  font-size: 30px;
 }
 
 h3 {
@@ -672,7 +701,13 @@ indent {
 
 li {
   margin: 17px 0; /* Set the thickness for the margin area of the element. */
-  line-height: 1.5em; /* Set the vertical spacing between lines of the text for the element. */
+  line-height: 1.5; /* Set the vertical spacing between lines of the text for the element.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
+}
+
+li::marker {
+  color: #318ce7; /* Set the color for the text of the element. */
 }
 
 li > a:hover {
@@ -713,7 +748,7 @@ optionalityDegreeO {
   background-color: #03e4db; /* Set the color for the background of the element. */
   -webkit-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
   box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-size: 14px; /* Set the font size for the text of the element. */
   font-weight: normal; /* Set the font weight for the text of the element. */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
@@ -755,7 +790,7 @@ optionalityDegreeR {
   /*background-color: #0000b4;*/
   -webkit-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
   box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-size: 14px; /* Set the font size for the text of the element. */
   font-weight: normal; /* Set the font weight for the text of the element. */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
@@ -795,7 +830,7 @@ optionalityDegreeU {
   background-color: #5c7ef7; /* Set the color for the background of the element. */
   -webkit-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
   box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-size: 14px; /* Set the font size for the text of the element. */
   font-weight: normal; /* Set the font weight for the text of the element. */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
@@ -832,7 +867,9 @@ optionalityDegreeU:before {
 }
 
 p {
-  line-height: 1.7; /* Set the vertical spacing between lines of text. */
+  line-height: 1.7; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
   margin: 20px 0px; /* Set the thickness for the margin area of the element. */
   font-size: 20px; /* Set the font size for the text of the element. */
 }
@@ -858,7 +895,7 @@ paramType {
   background-color: #0047ab; /* Set the color for the background of the element. */
   -webkit-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
   box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   font-size: 14px; /* Set the font size for the text of the element. */
   font-weight: normal; /* Set the font weight for the text of the element. */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
@@ -955,6 +992,13 @@ table-container {
   max-width: 100%;
   display: block; /* Specify the display behavior of the element. */
   overflow: auto; /* Set the visibility of content that exceeds the element's boundaries. */
+  margin: 0;
+  padding: 0;
+}
+
+table-container * {
+  margin: 0;
+  padding: 0;
 }
 
 table {
@@ -962,12 +1006,21 @@ table {
   width: 100%;
   border-collapse: collapse;
   display: table; /* Specify the display behavior of the element. */
-  margin-bottom: 20px; /* Set the bottom margin to 20 pixels. */
+  margin: 0;
+  padding: 0;
+  margin-bottom: 20px; /* Set the size for the bottom margin of the element. */
   position: relative; /* Specify the positioning method for the element. */
   table-layout: auto;
+
   -moz-box-sizing: border-box; /* For older versions of Firefox. */
   -webkit-box-sizing: inherit; /* For older versions of Chrome and Safari. */
   box-sizing: inherit; /* Standard syntax for modern browsers (widely supported). */
+}
+
+/* Content Centered Bold */
+.ccb td {
+  text-align: center;
+  font-weight: bold;
 }
 
 td {
@@ -980,14 +1033,16 @@ td {
 td p {
   margin: 0; /* Set the thickness for the margin area of the element. */
   font-size: inherit; /* Set the font size for the text of the element. */
-  line-height: 1.4; /* Set the vertical spacing between lines of text. */
+  line-height: 1.4; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
 }
 
 th {
   background-color: var(
     --primary-color
   ); /* Set the color for the background of the element. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   padding-top: 5px; /* Set the thickness for the top padding area of the element. */
   padding-right: 5px; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 5px; /* Set the thickness for the bottom padding area of the element. */
@@ -995,16 +1050,18 @@ th {
 }
 
 ul {
-  list-style: none;
   margin-top: 10px; /* Set the size for the top margin of the element. */
+
   /* Use flexbox to align the content inside the element. */
   display: -webkit-box; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   display: -ms-flexbox; /* For Internet Explorer 10 (supports an earlier flexbox model). */
   display: flex; /* Standard syntax for modern browsers (widely supported). */
+
   /* Align items horizontally. */
   -webkit-box-pack: center; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   -ms-flex-pack: center; /* For Internet Explorer 10 (supports an earlier flexbox model). */
   justify-content: center; /* Standard syntax for modern browsers (widely supported). */
+
   -webkit-box-orient: vertical; /* For older versions of Chrome and Safari. */
   -webkit-box-direction: normal; /* For older versions of Chrome and Safari. */
   -ms-flex-direction: column; /* For Internet Explorer 10. */
@@ -1078,7 +1135,7 @@ ol {
     #007fff 25%,
     #318ce7 100%
   ); /* Standard syntax for modern browsers (widely supported). */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   display: block; /* Specify the display behavior of the element. */
   height: 50%; /* Set the height of the element. */
   margin: 0; /* Set the thickness for the margin area of the element. */
@@ -1128,7 +1185,7 @@ ol {
 .list-link {
   display: block; /* Specify the display behavior of the element. */
   margin-top: 20px; /* Set the size for the top margin of the element. */
-  margin-bottom: 20px; /* Set the bottom margin to 20 pixels. */
+  margin-bottom: 20px; /* Set the size for the bottom margin of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
   padding-right: 0; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 0; /* Set the thickness for the bottom padding area of the element. */
@@ -1171,6 +1228,7 @@ ol {
   position: relative; /* Specify the positioning method for the element. */
   width: calc(100% - 2px); /* Set the width of the element. */
   min-width: 20vw; /* Set the minimum width of the element. */
+
   background: -moz-linear-gradient(
     #007fff 25%,
     #318ce7 100%
@@ -1193,10 +1251,12 @@ ol {
     #318ce7 100%
   ); /* Standard syntax for modern browsers (widely supported). */
   /* background: linear-gradient(90deg, #fff 5%, #007fff 30%, #007fff 70%, #fff 95%);. */
+
   /* Use flexbox to align the content inside the element. */
   display: -webkit-box; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   display: -ms-flexbox; /* For Internet Explorer 10 (supports an earlier flexbox model). */
   display: flex; /* Standard syntax for modern browsers (widely supported). */
+
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: 10px; /* For older versions of Chrome and Safari. */
   -moz-border-radius: 10px; /* For older versions of Firefox. */
@@ -1208,17 +1268,21 @@ ol {
   height: 37vh; /* Set the height of the element. */
   margin: 1px; /* Set the thickness for the margin area of the element. */
   z-index: 2; /* Set the stacking order of the element. */
+
   /* Use flexbox to align the content inside the element. */
   display: -webkit-box; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   display: -ms-flexbox; /* For Internet Explorer 10 (supports an earlier flexbox model). */
   display: flex; /* Standard syntax for modern browsers (widely supported). */
+
   -webkit-box-orient: vertical; /* For older versions of Chrome and Safari. */
   -webkit-box-direction: normal; /* For older versions of Chrome and Safari. */
   -ms-flex-direction: column; /* For Internet Explorer 10. */
   flex-direction: column; /* Standard syntax for modern browsers (widely supported). */
+
   justify-content: space-between; /* Justify the content along the main axis of the flex container. */
   flex-grow: 1; /* Define the ability of the flex item to grow relative to the rest of the flex items in the container. */
   flex-shrink: 0; /* Define the ability of the flex item to shrink relative to the rest of the flex items in the container. */
+
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: inherit; /* For older versions of Chrome and Safari. */
   -moz-border-radius: inherit; /* For older versions of Firefox. */
@@ -1279,7 +1343,7 @@ ol {
   padding-right: 0; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 2vh; /* Set the thickness for the bottom padding area of the element. */
   padding-left: 0; /* Set the thickness for the left padding area of the element. */
-  background-color: #ffffff; /* Set the color for the background of the element. */
+  background-color: #f7f7f7; /* Set the color for the background of the element. */
   color: #008cff; /* Set the color for the text of the element. */
   font-family: "Sono", sans-serif; /* Set the font family for the text of the element to "Sono" and sans-serif. */
   font-size: 14px; /* Set the font size for the text of the element. */
@@ -1301,7 +1365,7 @@ ol {
   padding-left: 0; /* Set the thickness for the left padding area of the element. */
   font-weight: bold; /* Set the font weight for the text of the element. */
   font-size: 2.5vh; /* Set the font size for the text of the element. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   background: -moz-linear-gradient(
     #007fff 25%,
     #318ce7 100%
@@ -1358,13 +1422,13 @@ ol {
 
 .plan-button {
   background-color: #ed7031; /* Set the color for the background of the element. */
-  color: #ffffff; /* Set the color for the text of the element. */
+  color: #f7f7f7; /* Set the color for the text of the element. */
   padding-top: 0.75vh; /* Set the thickness for the top padding area of the element. */
   padding-right: 0.75vh; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 0.75vh; /* Set the thickness for the bottom padding area of the element. */
   padding-left: 0.75vh; /* Set the thickness for the left padding area of the element. */
   border-width: 0; /* Remove any default border width. */
-  margin-bottom: 1vh; /* Set the bottom margin to 1% of the viewport height. */
+  margin-bottom: 1vh; /* Set the size for the bottom margin of the element. */
   font-size: 2.5vh; /* Set the font size for the text of the element. */
   display: none; /* Specify the display behavior of the element. */
   /* Apply a border radius to round the corners of the plan button. */
@@ -1439,7 +1503,9 @@ ol {
 .title {
   width: fit-content; /* Set the width of the element. */
   margin: 2.5vh auto 0; /* Set the thickness for the margin area of the element. */
-  line-height: 1.5; /* Set the vertical spacing between lines of text. */
+  line-height: 1.5; /* Set the vertical spacing between lines of text.
+  Increased "line-height" improves readability.
+  Unitless "line-height" scales proportionally with "font-size". */
   background: -moz-linear-gradient(
     to right,
     #007fff,
@@ -1467,13 +1533,25 @@ ol {
     #5597ff
   ); /* Standard syntax for modern browsers (widely supported). */
   background-clip: text;
-  -webkit-text-fill-color: transparent; /* Set the color for the text of the element. */
+  -webkit-text-fill-color: transparent;
   animation: brighten 1s;
 }
 
 h1.title {
   margin: 5vh auto 0; /* Set the thickness for the margin area of the element. */
   max-width: 100%; /* Set the maximum width of the element. */
+}
+
+.subtitle {
+  animation: brighten 1s;
+}
+
+#header .title {
+  font-size: 37px;
+}
+
+#header .subtitle {
+  font-size: 27px;
 }
 
 @keyframes brighten {
@@ -1499,23 +1577,28 @@ h1.title {
   font-size: 16px; /* Set the font size for the text of the element. */
   text-decoration: none; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
   cursor: pointer;
+
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: 50%; /* For older versions of Chrome and Safari. */
   -moz-border-radius: 50%; /* For older versions of Firefox. */
   -o-border-radius: 50%; /* For older versions of Opera. */
   border-radius: 50%; /* Standard property for border radius. */
+
   /* Set an effect of a transition for the element. */
   -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
   -o-transition: 0.25s; /* For older versions of Opera. */
   transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
+
   /* Use flexbox to align the content inside the element. */
   display: -webkit-box; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   display: -ms-flexbox; /* For Internet Explorer 10 (supports an earlier flexbox model). */
   display: flex; /* Standard syntax for modern browsers (widely supported). */
+
   /* Align items vertically. */
   -webkit-box-align: center; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   -ms-flex-align: center; /* For Internet Explorer 10 (supports an earlier flexbox model). */
   align-items: center; /* Standard syntax for modern browsers (widely supported). */
+
   /* Align items horizontally. */
   -webkit-box-pack: center; /* For earlier versions of Chrome and Safari (pre-flexbox). */
   -ms-flex-pack: center; /* For Internet Explorer 10 (supports an earlier flexbox model). */
@@ -1528,7 +1611,7 @@ h1.title {
   opacity: 1; /* Set the opacity of the element. */
 }
 
-#w3c {
+.w3c {
   border: 0;
   display: block; /* Specify the display behavior of the element. */
   height: 30px; /* Set the height of the element. */
@@ -1561,7 +1644,10 @@ h1.title {
 }
 
 #container {
-  height: 100%; /* Set the height of the element. */
+  margin-bottom: 10vh;
+  height: 100vh; /* Set the height of the element. */
+  max-height: 100vh;
+  box-sizing: border-box;
   position: relative; /* Specify the positioning method for the element. */
 }
 
@@ -1664,6 +1750,7 @@ logo-img {
   max-width: 100%; /* Set the maximum width of the element. */
   width: 420px; /* Set the width of the element. */
   height: auto; /* Set the height of the element. */
+  aspect-ratio: 1 / 1; /* Prevents a layout shift when the image loads. */
 }
 
 @media (max-height: 430px) {
@@ -1679,7 +1766,7 @@ logo-img {
 
 #toc {
   text-align: left; /* Align the text within the element. */
-  margin-bottom: 100px;
+  margin-bottom: 100px; /* Set the size for the bottom margin of the element. */
 }
 
 #toc summary {
@@ -1697,14 +1784,109 @@ logo-img {
   margin: 0;
 }
 
-ul#toc {
+nav#toc > ul {
+  padding-top: 0; /* Set the thickness for the top padding area of the element. */
+  border: none;
+  font-size: 20px;
+}
+
+#toc a:hover {
+  color: #007fff;
+}
+
+table-of-contents-heading {
+  display: inline-block;
   margin: 7.5vh 0 0; /* Set the thickness for the margin area of the element. */
 }
 
 @media screen and (max-width: 1500px) {
-  ul#toc {
+  table-of-contents-heading {
     margin: 10vh 0 0; /* Set the thickness for the margin area of the element. */
   }
+}
+
+/* details[open] *:not(summary) {
+  animation: brighten 1s;
+} */
+
+.toc-details {
+  margin: 20vh 0;
+}
+
+.toc-details > ul {
+  display: block;
+  margin: 0;
+  border: 1px solid #318ce7;
+  padding: 15px 37px;
+  text-align: left;
+  list-style-type: disc;
+  border-radius: 0 0 10px 10px;
+}
+
+.toc-details > ul > li > ul {
+  list-style-type: circle;
+}
+
+.toc-details > ul > li > ul > li > ul {
+  list-style-type: square;
+}
+
+.toc-details > ul ul {
+  margin: 0;
+}
+
+.toc-details a {
+  text-decoration: none;
+}
+
+.toc-summary {
+  margin: 0;
+  border-radius: 10px;
+}
+
+details[open] .toc-summary {
+  border-radius: 10px 10px 0 0;
+}
+
+.toc-btn {
+  margin: 0;
+  padding: 1px 5px;
+  position: absolute;
+  transform: translate(0, 0);
+  right: 20px;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  font-size: 18px;
+  font-weight: lighter;
+  color: #aaa;
+  z-index: 2;
+  transition: 0.125s;
+}
+
+.toc-btn:hover {
+  background-color: #777;
+  color: #ffffff;
+}
+
+.toc-btn-arrow {
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  transform: translate(50%);
+  right: 7.5vw;
+  bottom: -90vh;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  font-size: 57px;
+  font-weight: lighter;
+  color: #aaa;
+  z-index: 2;
+  transition: 0.125s;
+}
+
+.toc-btn-arrow:hover {
+  background-color: #777;
+  color: #ffffff;
 }
 
 menu-container {
@@ -1835,17 +2017,17 @@ nav-links-doc-main-page a {
   text-decoration: underline; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
 }
 
-#w3c-img {
+.w3c-img {
   position: absolute; /* Set the position for the element. */
   right: 10vw; /* Position the element relative to the right edge of its nearest positioned ancestor. */
 }
 
-#w3c-img > img {
+.w3c-img > img {
   width: 77px; /* Set the width of the element. */
   height: auto; /* Set the height of the element. */
 }
 
-#w3c-text {
+.w3c-text {
   position: absolute; /* Set the position for the element. */
   display: inline-block; /* Specify the display behavior of the element. */
   right: calc(
@@ -1854,6 +2036,19 @@ nav-links-doc-main-page a {
   font-size: 14px; /* Set the font size for the text of the element. */
   color: #318ce7; /* Set the color for the text of the element. */
   text-decoration: none; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Respect users' motion preferences that must always override default component style rules. */
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
 }
 
 @media screen {
@@ -1885,7 +2080,7 @@ nav-links-doc-main-page a {
   #copyright,
   #bmc-arrow,
   #bmc-link {
-    font-size: 10pt;
+    font-size: 10pt; /* Set the font size for the text of the element. */
   }
 
   section#response-codes,
@@ -1957,7 +2152,7 @@ nav-links-doc-main-page a {
   #bmc-arrow {
     display: block;
     margin: 5pt auto 0; /* Set the thickness for the margin area of the element. */
-    font-size: 15pt;
+    font-size: 15pt; /* Set the font size for the text of the element. */
     text-decoration: none !important;
     color: #000000;
   }
@@ -1997,6 +2192,7 @@ nav-links-doc-main-page a {
   position: absolute; /* Set the position for the element. */
   right: 7px; /* Position the element relative to the right edge of its nearest positioned ancestor. */
   top: 5px; /* Position the element relative to the top edge of its nearest positioned ancestor. */
+  animation: brighten 1s;
 }
 
 #switchyContainerAbsolute {
@@ -2048,6 +2244,7 @@ sevenpx {
   -moz-border-radius: 50%; /* For older versions of Firefox. */
   -o-border-radius: 50%; /* For older versions of Opera. */
   border-radius: 50%; /* Standard property for border radius. */
+  animation: brighten 1s;
 }
 
 #switchy.active .indicator {
@@ -2065,6 +2262,7 @@ sevenpx {
   position: absolute; /* Set the position for the element. */
   right: 20px; /* Position the element relative to the right edge of its nearest positioned ancestor. */
   top: 80px; /* Position the element relative to the top edge of its nearest positioned ancestor. */
+  animation: brighten 1s;
 }
 
 #editor-mode {
@@ -2104,6 +2302,7 @@ sevenpx {
   -moz-border-radius: 50%; /* For older versions of Firefox. */
   -o-border-radius: 50%; /* For older versions of Opera. */
   border-radius: 50%; /* Standard property for border radius. */
+  animation: brighten 1s;
 }
 
 #editor-mode.editIsActive .indicator {
@@ -2157,6 +2356,11 @@ editor-button ~ speak-button #speakBtn {
   -moz-border-radius: 35px; /* For older versions of Firefox. */
   -o-border-radius: 35px; /* For older versions of Opera. */
   border-radius: 35px; /* Standard property for border radius. */
+  /* Set an effect of a transition for the element. */
+  -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
+  -o-transition: 0.25s; /* For older versions of Opera. */
+  transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
+  animation: brighten 1s;
 }
 
 #speakBtn:hover {
@@ -2254,6 +2458,10 @@ editor-button ~ speak-button #speakBtn {
   -moz-border-radius: 35px; /* For older versions of Firefox. */
   -o-border-radius: 35px; /* For older versions of Opera. */
   border-radius: 35px; /* Standard property for border radius. */
+  /* Set an effect of a transition for the element. */
+  -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
+  -o-transition: 0.25s; /* For older versions of Opera. */
+  transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
 }
 
 #screenshotBtn:hover {
@@ -2306,6 +2514,10 @@ editor-button ~ speak-button #speakBtn {
   -moz-border-radius: 35px; /* For older versions of Firefox. */
   -o-border-radius: 35px; /* For older versions of Opera. */
   border-radius: 35px; /* Standard property for border radius. */
+  /* Set an effect of a transition for the element. */
+  -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
+  -o-transition: 0.25s; /* For older versions of Opera. */
+  transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
 }
 
 #downloadPageAsHTMLBtn:hover {
@@ -2317,7 +2529,7 @@ editor-button ~ speak-button #speakBtn {
 
 #ripples {
   position: absolute; /* Set the position for the element. */
-  background: #ffffff; /* Set the color for the background of the element. */
+  background: #f7f7f7; /* Set the color for the background of the element. */
   -webkit-transform: translate(
     -50%,
     -50%
@@ -2367,23 +2579,23 @@ editor-button ~ speak-button #speakBtn {
   --details-summary-hover-box-shadow: 0 4px 8px 0 #00000037,
     0 6px 20px 0 #00000030;
   --hr-background: #1a1a1a;
-  --html-background-color: #ffffff; /* Set the color for the background of the element. */
+  --html-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --input-type-checkbox-filter: invert(0) hue-rotate(0) brightness(1);
   --tbody-tr-nth-child-even-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --td-border-bottom: 1px solid #dddddd;
   --th-border-bottom: 1px solid #dddddd;
-  --th-border-left: 0.1px solid #ffffff;
+  --th-border-left: 0.1px solid #f7f7f7;
   /* class variables. */
   --class-center-hover-box-shadow: 0 4px 8px 0 #00000037, 0 6px 20px 0 #00000037;
   --class-doc-list-item-hover-box-shadow: 0 4px 8px 0 #00000037,
     0 6px 20px 0 #00000037;
-  --class-dropdown-content-background-color: #ffffff; /* Set the color for the background of the element. */
+  --class-dropdown-content-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --class-dropdown-content-box-shadow: 0px 8px 16px 0px #00000037;
   --class-list-link-color: #000000;
   --class-no-shadow-hover-box-shadow: unset;
-  --class-card-content-background-color: #ffffff; /* Set the color for the background of the element. */
+  --class-card-content-background-color: #f7f7f7; /* Set the color for the background of the element. */
   /* id variables. */
-  --id-editor-mode-background: #ffffff; /* Set the color for the background of the element. */
+  --id-editor-mode-background: #f7f7f7; /* Set the color for the background of the element. */
   --id-editor-mode-box-shadow: inset 0 8px 60px #0000001a,
     inset 0 8px 8px #0000001a, inset 0 -4px 4px #0000001a;
   --id-editor-mode-indicator-background-image: linear-gradient(
@@ -2392,8 +2604,8 @@ editor-button ~ speak-button #speakBtn {
     #f9f9f9
   );
   --id-editor-mode-indicator-box-shadow: 0 8px 20px #0000001a,
-    inset 0 4px 4px #ffffff, inset 0 -4px 4px #ffffff;
-  --id-switchy-background: #ffffff; /* Set the color for the background of the element. */
+    inset 0 4px 4px #ffffff, inset 0 -4px 4px #f7f7f7;
+  --id-switchy-background: #f7f7f7; /* Set the color for the background of the element. */
   --id-switchy-box-shadow: inset 0 8px 60px #0000001a, inset 0 8px 8px #0000001a,
     inset 0 -4px 4px #0000001a;
   --id-switchy-indicator-background-image: linear-gradient(
@@ -2402,7 +2614,7 @@ editor-button ~ speak-button #speakBtn {
     #f9f9f9
   );
   --id-switchy-indicator-box-shadow: 0 8px 20px #0000001a,
-    inset 0 4px 4px #ffffff, inset 0 -4px 4px #ffffff;
+    inset 0 4px 4px #ffffff, inset 0 -4px 4px #f7f7f7;
   --id-screenshot-btn-background: #f2f2f2;
   --id-screenshot-btn-active-background: #e2e2e2;
   --id-screenshot-btn-color: #555555;
@@ -2422,17 +2634,17 @@ editor-button ~ speak-button #speakBtn {
 @media (prefers-color-scheme: dark) {
   :root {
     /* tag variables. */
-    --a-color: #ffffff; /* Set the color for the text of the element. */
-    --a-visited-color: #ffffff; /* Set the color for the text of the element. */
-    --body-color: #ffffff; /* Set the color for the text of the element. */
-    --code-background-color: #333333; /* Set the color for the background of the element. */
-    --code-color: #ffffff; /* Set the color for the text of the element. */
+    --a-color: #f7f7f7; /* Set the color for the text of the element. */
+    --a-visited-color: #f7f7f7; /* Set the color for the text of the element. */
+    --body-color: #f7f7f7; /* Set the color for the text of the element. */
+    --code-background-color: #373737; /* Set the color for the background of the element. */
+    --code-color: #f7f7f7; /* Set the color for the text of the element. */
     --codeblock-background-color: #2a2a2a; /* Set the color for the background of the element. */
     --codeblock-box-shadow: 0 4px 8px 0 #ffffff55;
     --data-type-box-shadow: 0 0.5px 8px 0 #ffffff1a, 0 3px 20px 0 #ffffff1a;
-    --details-summary-background-color: #333333; /* Set the color for the background of the element. */
-    --details-summary-hover-box-shadow: 0 2px 4px 0 #ffffff37,
-      0 2px 10px 0 #ffffff30;
+    --details-summary-background-color: #373737; /* Set the color for the background of the element. */
+    --details-summary-hover-box-shadow: 0 4px 8px 0 #ffffff55,
+      0 6px 20px 0 #ffffff30;
     --hr-background: #555555;
     --html-background-color: #222222; /* Set the color for the background of the element. */
     --input-type-checkbox-filter: invert(100%) hue-rotate(18deg) brightness(1.7);
@@ -2447,7 +2659,7 @@ editor-button ~ speak-button #speakBtn {
       0 6px 20px 0 #ffffff30;
     --class-dropdown-content-background-color: #222222; /* Set the color for the background of the element. */
     --class-dropdown-content-box-shadow: 0px 8px 16px 0px #ffffff55;
-    --class-list-link-color: #ffffff; /* Set the color for the text of the element. */
+    --class-list-link-color: #f7f7f7; /* Set the color for the text of the element. */
     --class-no-shadow-hover-box-shadow: unset;
     --class-card-content-background-color: #2f2f2f; /* Set the color for the background of the element. */
     /* id variables. */
@@ -2487,19 +2699,19 @@ editor-button ~ speak-button #speakBtn {
 }
 
 /* manual dark theme. */
-/* sync this with the automatic dark theme above!. */
+/* sync this with the automatic dark theme above! */
 :root.dark {
   /* tag variables. */
-  --a-color: #ffffff; /* Set the color for the text of the element. */
-  --a-visited-color: #ffffff; /* Set the color for the text of the element. */
-  --body-color: #ffffff; /* Set the color for the text of the element. */
-  --code-background-color: #333333; /* Set the color for the background of the element. */
-  --code-color: #ffffff; /* Set the color for the text of the element. */
+  --a-color: #f7f7f7; /* Set the color for the text of the element. */
+  --a-visited-color: #f7f7f7; /* Set the color for the text of the element. */
+  --body-color: #f7f7f7; /* Set the color for the text of the element. */
+  --code-background-color: #373737; /* Set the color for the background of the element. */
+  --code-color: #f7f7f7; /* Set the color for the text of the element. */
   --codeblock-background-color: #2a2a2a; /* Set the color for the background of the element. */
   --codeblock-box-shadow: 0 4px 8px 0 #ffffff55;
   --data-type-box-shadow: 0 0.5px 8px 0 #ffffff1a, 0 3px 20px 0 #ffffff1a;
-  --details-summary-background-color: #333333; /* Set the color for the background of the element. */
-  --details-summary-hover-box-shadow: 0 4px 8px 0 #ffffff37,
+  --details-summary-background-color: #373737; /* Set the color for the background of the element. */
+  --details-summary-hover-box-shadow: 0 4px 8px 0 #ffffff55,
     0 6px 20px 0 #ffffff30;
   --hr-background: #555555;
   --html-background-color: #222222; /* Set the color for the background of the element. */
@@ -2514,7 +2726,7 @@ editor-button ~ speak-button #speakBtn {
     0 6px 20px 0 #ffffff30;
   --class-dropdown-content-background-color: #222222; /* Set the color for the background of the element. */
   --class-dropdown-content-box-shadow: 0px 8px 16px 0px #ffffff55;
-  --class-list-link-color: #ffffff; /* Set the color for the text of the element. */
+  --class-list-link-color: #f7f7f7; /* Set the color for the text of the element. */
   --class-no-shadow-hover-box-shadow: unset;
   --class-card-background-color: #2f2f2f; /* Set the color for the background of the element. */
   /* id variables. */
@@ -2799,7 +3011,7 @@ th {
 }
 
 /* noscript. */
-#enable-javascript {
+noscript {
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
   padding-right: 25vw; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 0; /* Set the thickness for the bottom padding area of the element. */
@@ -2822,12 +3034,17 @@ th {
   align-items: center; /* Standard syntax for modern browsers (widely supported). */
 }
 
+.short {
+  text-align: center;
+  border: 1px solid #007fff;
+}
+
 noscript details {
   min-width: 50vw; /* Set the minimum width of the element. */
   text-align: inherit; /* Set the alignment of text in details if JavaScript is disabled in the browser. */
 }
 
-details:first-of-type {
+noscript details:first-of-type {
   margin-top: 5vh; /* Set the size for the top margin of the element. */
 }
 

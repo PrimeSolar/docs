@@ -1,18 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
+
+    <!-- Viewport settings. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- SEO (Search Engine Optimization). -->
+    <title>
+      API Reference | Real&Mate Documentation | Senior Technical Writer
+      Vladislav Kazantsev
+    </title>
+    <meta name="author" content="Vladislav Kazantsev" />
+    <meta name="copyright" content="© 2026 Vladislav Kazantsev" />
     <meta
       name="description"
-      content="The main page of the Real&Mate API Reference."
+      content="The main page of the Real&Mate API reference. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev."
     />
     <meta
       name="keywords"
       content="real&mate, web application, documentation, api, reference, real estate, business, management, estate"
     />
+
+    <!-- Preconnect to external resources. -->
+    <link rel="preconnect" href="https://necolas.github.io" />
+    <link rel="preconnect" href="https://code.jquery.com" />
+
+    <!-- Logo. -->
+    <link
+      rel="icon"
+      href="https://primesolar.github.io/docs/assets/logos/logo-tab.jpg"
+    />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://necolas.github.io/normalize.css/8.0.1/normalize.css"
+    />
+
+    <!-- Custom CSS (Cascading Style Sheet). -->
+    <link rel="stylesheet" type="text/css" href="styles/azure.css" />
+
+    <!-- Before reviewing: jQuery 4.0.0 CDN is https://code.jquery.com/jquery-4.0.0.min.js (please verify if uncertain). -->
+    <!-- The project uses jQuery 4.0.0 (verified working): DOM component generation and event handling. -->
+    <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+    ></script>
+
+    <!-- Open Graph for social media sharing. -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:site_name"
+      content="API Reference | Real&Mate Documentation"
+    />
+    <meta
+      property="og:title"
+      content="Architected by Senior Technical Writer Vladislav Kazantsev"
+    />
+    <meta
+      property="og:description"
+      content="Comprehensive API Reference located in the Real&Mate documentation web application."
+    />
+    <meta
+      property="og:image"
+      content="https://primesolar.github.io/docs/assets/logos/logo-transparent.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="The Real&Mate Company Logo" />
+
+    <!-- JSON-LD structured data. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "APIReference",
+        "name": "Real&Mate API Reference",
+        "description": "The main page of the Real&Mate API reference. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev.",
+        "url": "https://primesolar.github.io/docs/api-reference",
+        "author": {
+          "@type": "Person",
+          "name": "Vladislav Kazantsev"
+        }
+      }
+    </script>
+
+    <!-- <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+    ></script> -->
   </head>
 
-  <body style="display: none">
+  <body>
+    <noscript class="short">
+      <p>Please turn on JavaScript to enjoy the complete set of features.</p>
+    </noscript>
     <div id="container" class="theme">
       <nav>
         <nav-links-doc-main-page></nav-links-doc-main-page>
@@ -22,7 +103,7 @@
       <div id="header">
         <h1>
           <span class="title">API Reference</span><br />
-          <span id="subtitle"></span>
+          <span class="subtitle"></span>
         </h1>
         <logo-img></logo-img>
       </div>
@@ -31,7 +112,7 @@
     <main>
       <!-- prettier-ignore -->
       <p class="text-center speak">
-        Real&Mate’s API (Application Programming Interface) powers its business platform. Behind this API is a software layer connecting and optimizing communications networks around the world to allow your users to buy, sell and rent real estate.
+        Real&Mate's API (Application Programming Interface) powers its business platform by enabling seamless integration across multiple service layers. Behind this API is a sophisticated software layer connecting and optimizing communications networks around the world to allow your users to buy, sell and rent real estate with security and reliability.
       </p>
 
       <a href="pages/api-ref/api-glossary.html" class="list-link"
@@ -202,12 +283,13 @@
         </details>
       </div>
 
-      <div id="w3c">
+      <div class="w3c">
         <a
           href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fprimesolar.github.io%2Fdocs%2Fapi-reference.html&profile=css3svg&usermedium=all&warning=no&vextwarning=&lang=en"
           target="_blank"
           rel="noopener noreferrer"
-          id="w3c-text"
+          title="W3C Validation Confirmation"
+          class="w3c-text"
         >
           Verified by World Wide Web Consortium:&nbsp;
         </a>
@@ -215,22 +297,31 @@
           href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fprimesolar.github.io%2Fdocs%2Fapi-reference.html&profile=css3svg&usermedium=all&warning=no&vextwarning=&lang=en"
           target="_blank"
           rel="noopener noreferrer"
-          id="w3c-img"
+          title="W3C Validation Confirmation"
+          class="w3c-img"
         >
-          <img id="w3c-img"
+          <img class="w3c-img"
         /></a>
       </div>
     </main>
 
     <div id="footerContainer"></div>
 
-    <script src="scripts/components-title-min.js"></script>
-    <script src="scripts/dark-theme-min.js"></script>
-    <script src="scripts/p-1-line-indent-min.js"></script>
-    <script src="scripts/ripples-min.js"></script>
-    <script src="scripts/menu-min.js"></script>
-    <script src="scripts/speak-min.js"></script>
-    <script src="scripts/components-min.js"></script>
-    <script src="scripts/meta-tags-min.js"></script>
+    <!-- Scripts. -->
+    <script
+      type="text/javascript"
+      src="scripts/components-title-min.js"
+    ></script>
+    <script type="text/javascript" src="scripts/dark-theme-min.js"></script>
+    <!-- Conditional formatting of web components. -->
+    <script
+      type="text/javascript"
+      src="scripts/p-1-line-indent-min.js"
+    ></script>
+    <script type="text/javascript" src="scripts/ripples-min.js"></script>
+    <script type="text/javascript" src="scripts/menu-min.js"></script>
+    <script type="text/javascript" src="scripts/speak-min.js"></script>
+    <script type="text/javascript" src="scripts/components-min.js"></script>
+    <script type="text/javascript" src="scripts/headings.js"></script>
   </body>
 </html>

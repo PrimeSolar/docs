@@ -863,7 +863,7 @@ optionalityDegreeU {
 }
 
 optionalityDegreeU:before {
-  content: "unactual";
+  content: "unused";
 }
 
 p {
@@ -2574,6 +2574,7 @@ editor-button ~ speak-button #speakBtn {
   ); /* Set the color for the background of the element. */
   --code-color: #222222;
   --codeblock-background-color: #f7f7f7; /* Set the color for the background of the element. */
+  --codeblock-box-shadow: 0 4px 8px 0 #00000055;
   --data-type-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
   --details-summary-background-color: #fefefe; /* Set the color for the background of the element. */
   --details-summary-hover-box-shadow: 0 4px 8px 0 #00000037,

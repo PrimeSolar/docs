@@ -19,8 +19,10 @@
 /** The Scroll to Top Button. */
 class ScrollToTop extends HTMLElement {
   /**
-   * The script includes detailed comments
-   * to support stakeholders with varying JS knowledge.
+   * The script includes detailed commentaries
+   * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+   * to show intentional logic decisions,
+   * and to improve maintainability.
    */
   connectedCallback() {
     this.insertAdjacentHTML(
@@ -91,7 +93,7 @@ for (let currentDate of document.querySelectorAll("current-date")) {
 }
 
 /** The W3C image web component. */
-const w3cImage = document.querySelector("#w3c-img");
+const w3cImage = document.querySelector(".w3c-img");
 if (w3cImage) {
   /** Define the W3C image web component content. */
   w3cImage.insertAdjacentHTML(
@@ -128,10 +130,7 @@ function footerContainerF(e) {
   e &&
     /** Define the footer content. */
     (e.innerHTML += `<footer>
-  <p id="copyright">Copyright © <a href="https://primesolar.github.io/web-developer/" class="link-primary" rel="noopener noreferrer">Vladislav Kazantsev</a> ${year}</p>
-  <a type="button" href="https://www.buymeacoffee.com/CocaCola" id="bmc-button" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">☕ Buy me a coffee</a>
-  <a href="https://www.buymeacoffee.com/CocaCola" id="bmc-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">⬇</a>
-  <a href="https://www.buymeacoffee.com/CocaCola" id="bmc-link" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">coff.ee/CocaCola</a>
+  <p id="copyright">Copyright © <a href="https://primesolar.github.io/technical-writer/" class="link-primary">Vladislav Kazantsev</a> ${year}</p>
 </footer>`);
 }
 footerContainerF(footerContainer);
@@ -142,10 +141,7 @@ function footerContainerLowerMCF(e) {
   e &&
     /** Define the footer content. */
     (e.innerHTML += `<footerLowerMC>
-  <p id="copyright">Copyright © <a href="https://primesolar.github.io/web-developer/" class="link-primary" rel="noopener noreferrer">Vladislav Kazantsev</a> ${year}</p>
-  <a type="button" href="https://www.buymeacoffee.com/CocaCola" id="bmc-button" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">☕ Buy me a coffee</a>
-  <a href="https://www.buymeacoffee.com/CocaCola" id="bmc-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">⬇</a>
-  <a href="https://www.buymeacoffee.com/CocaCola" id="bmc-link" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">coff.ee/CocaCola</a>
+  <p id="copyright">Copyright © <a href="https://primesolar.github.io/technical-writer/" class="link-primary">Vladislav Kazantsev</a> ${year}</p>
 </footerLowerMC>`);
 }
 footerContainerLowerMCF(footerContainerLowerMC);
@@ -156,10 +152,7 @@ function footerContainerLowerLCF(e) {
   e &&
     /** Define the footer content. */
     (e.innerHTML += `<footerLowerLC>
-  <p id="copyright">Copyright © <a href="https://primesolar.github.io/web-developer/" class="link-primary" rel="noopener noreferrer">Vladislav Kazantsev</a> ${year}</p>
-  <a type="button" href="https://www.buymeacoffee.com/CocaCola" id="bmc-button" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">☕ Buy me a coffee</a>
-  <a href="https://www.buymeacoffee.com/CocaCola" id="bmc-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">⬇</a>
-  <a href="https://www.buymeacoffee.com/CocaCola" id="bmc-link" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" role="button">coff.ee/CocaCola</a>
+  <p id="copyright">Copyright © <a href="https://primesolar.github.io/technical-writer/" class="link-primary">Vladislav Kazantsev</a> ${year}</p>
 </footerLowerLC>`);
 }
 footerContainerLowerLCF(footerContainerLowerLC);

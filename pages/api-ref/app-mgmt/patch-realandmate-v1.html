@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" itemscope itemtype="https://schema.org/WebPage">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
 
@@ -11,7 +11,7 @@
     <meta name="copyright" content="© 2026 Vladislav Kazantsev" />
     <meta
       name="description"
-      content="An API method for updating the boot source to be used one time for the next system boot in Real&Mate. Architected by senior technical writer Vladislav Kazantsev."
+      content="Update the boot source to be used one time for the next system boot in the Real&Mate web application. Comprehensive documentation with the request schema, response schema, and examples. Architected by senior technical writer Vladislav Kazantsev."
     />
     <meta
       name="keywords"
@@ -19,20 +19,26 @@
     />
     <title>
       PATCH /realandmate/v1 | Real&Mate Documentation | Senior Technical Writer
-      & Developer Vladislav Kazantsev
+      Vladislav Kazantsev
     </title>
 
     <!-- Preconnect to external resources. -->
     <link rel="preconnect" href="https://necolas.github.io" />
     <link rel="preconnect" href="https://code.jquery.com" />
 
-    <link rel="icon" href="../../../assets/logos/logo-tab.jpg" />
+    <!-- Logo. -->
+    <link
+      rel="icon"
+      href="https://primesolar.github.io/docs/assets/logos/logo-tab.jpg"
+    />
 
     <link
       rel="stylesheet"
       type="text/css"
       href="https://necolas.github.io/normalize.css/8.0.1/normalize.css"
     />
+
+    <!-- Custom CSS (Cascading Style Sheet). -->
     <link rel="stylesheet" type="text/css" href="../../../styles/azure.css" />
 
     <!-- Before reviewing: jQuery 4.0.0 CDN is https://code.jquery.com/jquery-4.0.0.min.js (please verify if uncertain). -->
@@ -42,75 +48,82 @@
       src="https://code.jquery.com/jquery-4.0.0.min.js"
     ></script>
 
+    <!-- Open Graph for social media sharing. -->
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:site_name"
+      content="API Reference | Real&Mate Documentation"
+    />
+    <meta
+      property="og:title"
+      content="Architected by Senior Technical Writer Vladislav Kazantsev"
+    />
+    <meta
+      property="og:description"
+      content="Comprehensive API Reference located in the Real&Mate documentation web application."
+    />
+    <meta
+      property="og:image"
+      content="https://primesolar.github.io/docs/assets/logos/logo-transparent.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="The Real&Mate Company Logo" />
+
     <!-- JSON-LD structured data. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage"
+        "@type": "APIReference",
+        "name": "Real&Mate Application Service API Reference",
+        "description": "Update the boot source to be used one time for the next system boot in the Real&Mate web application. Comprehensive documentation with the request schema, response schema, and examples. Architected by senior technical writer Vladislav Kazantsev.",
+        "url": "https://primesolar.github.io/docs/pages/api-ref/app-mgmt/patch-realandmate-v1.html",
+        "author": {
+          "@type": "Person",
+          "name": "Vladislav Kazantsev"
+        },
+        "potentialAction": {
+          "@type": "Action",
+          "name": "Update the boot source to be used one time for the next system boot",
+          "method": "PATCH",
+          "target": "https://example.com/realandmate/v1",
+          "actionPlatform": ["DesktopWebPlatform", "MobileWebPlatform"]
+        }
       }
     </script>
   </head>
 
-  <body style="display: none">
-    <noscript
-      >JavaScript is important; please enable it for the full
-      experience.</noscript
-    >
-    <span id="mainResourceName">Real&Mate Application</span>
-    <span id="resourceName">Application</span>
-    <span id="capitalizedResourceName">Application</span>
+  <body>
+    <noscript class="short">
+      <p>JavaScript is important; please enable it for the full experience.</p>
+    </noscript>
+    <span id="mainResourceName" aria-hidden="true">Real&Mate Application</span>
+    <span id="resourceName" aria-hidden="true">Application</span>
+    <span id="capitalizedResourceName" aria-hidden="true">Application</span>
 
     <header>
       <nav-links-api-ref></nav-links-api-ref>
-      <h1 class="title speak" itemprop="headline">PATCH /realandmate/v1</h1>
+      <h1 class="title speak">PATCH /realandmate/v1</h1>
     </header>
 
     <main>
-      <!-- prettier-ignore -->
       <p class="center speak">
-        Updates the boot source to be used one time for the next system boot in Real&Mate.
+        Updates the boot source to be used one time for the next system boot in
+        the Real&Mate web application.
       </p>
       <hr />
-      <ul id="toc">
-        <li>
-          <a href="#request-body">
-            <t-request-body></t-request-body>
-          </a>
-        </li>
-        <li>
-          <a href="#request-example">
-            <t-request-example></t-request-example>
-          </a>
-        </li>
-        <li>
-          <a href="#response-body">
-            <t-response-body></t-response-body>
-          </a>
-        </li>
-        <li>
-          <a href="#response-example">
-            <t-response-example></t-response-example>
-          </a>
-        </li>
-        <li>
-          <a href="#response-codes">
-            <t-response-codes></t-response-codes>
-          </a>
-        </li>
-      </ul>
+      <nav id="toc"></nav>
 
       <section id="request-body">
-        <h2 class="speak">
-          <t-request-body></t-request-body>
-        </h2>
-        <!-- prettier-ignore -->
         <codeblock>
+          <pre>
 {
   "boot": {
     "boot_source_override_enabled": string,
     "boot_source_override_target": string
   }
 }
+</pre
+          >
         </codeblock>
         <dl class="dl-root">
           <dt>
@@ -137,37 +150,41 @@
       </section>
 
       <section id="request-example">
-        <h2 class="speak">
-          <t-request-example></t-request-example>
-        </h2>
-        <!-- prettier-ignore -->
-        <p>To use this API method, send the PATCH request. Below is an example of how to call the API:</p>
-        <!-- prettier-ignore -->
+        <p>
+          To use this API method, send the PATCH request. Below is an example of
+          how to call the API:
+        </p>
         <codeblock>
-  PATCH https://example.com/realandmate/v1
+          <pre>
+PATCH https://example.com/realandmate/v1
+</pre
+          >
         </codeblock>
-        <!-- prettier-ignore -->
         <codeblock>
+          <pre>
 {
   "boot": {
     "boot_source_override_enabled": "disabled",
     "boot_source_override_target": ""
   }
 }
+</pre
+          >
         </codeblock>
       </section>
 
       <section id="response-body">
-        <h2 class="speak">
-          <t-response-body></t-response-body>
-        </h2>
-        <!-- prettier-ignore -->
-        <p>The response will include a JSON string containing information about the reboot parameters of Real&Mate. This string can be converted into a JavaScript object for easier use. Below is the format of the object after parsing the string:</p>
+        <p>
+          The response will include a JSON string containing information about
+          the reboot parameters of Real&Mate. This string can be converted into
+          a JavaScript object for easier use. Below is the format of the object
+          after parsing the string:
+        </p>
         <h3>
           <t-http-code-200></t-http-code-200>
         </h3>
-        <!-- prettier-ignore -->
         <codeblock>
+          <pre>
 {
   "admin_id": string,
   "boot": {
@@ -179,6 +196,8 @@
   },
   "comments": string
 }
+</pre
+          >
         </codeblock>
         <dl class="dl-root">
           <dt>
@@ -235,14 +254,11 @@
       </section>
 
       <section id="response-example">
-        <h2 class="speak">
-          <t-response-example></t-response-example>
-        </h2>
         <h3>
           <t-http-code-200></t-http-code-200>
         </h3>
-        <!-- prettier-ignore -->
         <codeblock>
+          <pre>
 {
   "admin_id": "7",
   "boot": {
@@ -254,30 +270,12 @@
   },
   "comments": "There is no necessity to reboot."
 }
+</pre
+          >
         </codeblock>
       </section>
 
-      <section id="response-codes">
-        <h2>
-          <t-response-codes></t-response-codes>
-        </h2>
-        <table class="response-codes">
-          <colgroup>
-            <col span="1" />
-            <col span="1" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Code</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr id="sc-200"></tr>
-            <tr id="sc-500"></tr>
-          </tbody>
-        </table>
-      </section>
+      <section class="200 404 500" id="response-codes"></section>
     </main>
 
     <div id="footerContainer"></div>
@@ -308,10 +306,6 @@
     <script
       type="text/javascript"
       src="../../../scripts/editor-mode-min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="../../../scripts/meta-tags-min.js"
     ></script>
     <script
       type="text/javascript"

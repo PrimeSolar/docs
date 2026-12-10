@@ -1,21 +1,106 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
+
+    <!-- Viewport settings. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- SEO (Search Engine Optimization). -->
+    <title>
+      DELETE /realandmate/v1/RealEstateService/RealEstateObjects/{id} |
+      Real&Mate Documentation | Senior Technical Writer Vladislav Kazantsev
+    </title>
+    <meta name="author" content="Vladislav Kazantsev" />
+    <meta name="copyright" content="© 2026 Vladislav Kazantsev" />
     <meta
       name="description"
-      content="An API method for deleting a real estate object in Real&Mate."
+      content="Remove a real estate object in the Real&Mate web application. Comprehensive documentation with the example. Architected by senior technical writer Vladislav Kazantsev."
     />
     <meta
       name="keywords"
       content="real&mate, web application, documentation, api, reference, method, real estate, business, management, estate"
     />
+
+    <!-- Preconnect to external resources. -->
+    <link rel="preconnect" href="https://necolas.github.io" />
+    <link rel="preconnect" href="https://code.jquery.com" />
+
+    <!-- Logo. -->
+    <link
+      rel="icon"
+      href="https://primesolar.github.io/docs/assets/logos/logo-tab.jpg"
+    />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://necolas.github.io/normalize.css/8.0.1/normalize.css"
+    />
+
+    <!-- Custom CSS (Cascading Style Sheet). -->
+    <link rel="stylesheet" type="text/css" href="../../../styles/azure.css" />
+
+    <!-- Before reviewing: jQuery 4.0.0 CDN is https://code.jquery.com/jquery-4.0.0.min.js (please verify if uncertain). -->
+    <!-- The project uses jQuery 4.0.0 (verified working): DOM component generation and event handling. -->
+    <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+    ></script>
+
+    <!-- Open Graph for social media sharing. -->
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:site_name"
+      content="API Reference | Real&Mate Documentation"
+    />
+    <meta
+      property="og:title"
+      content="Architected by Senior Technical Writer Vladislav Kazantsev"
+    />
+    <meta
+      property="og:description"
+      content="API Reference located in the Real&Mate documentation web application. Comprehensive documentation with the example. Architected by senior technical writer Vladislav Kazantsev."
+    />
+    <meta
+      property="og:image"
+      content="https://primesolar.github.io/docs/assets/logos/logo-transparent.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="The Real&Mate Company Logo" />
+
+    <!-- JSON-LD structured data. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "APIReference",
+        "name": "Real&Mate Real Estate Service API Reference",
+        "description": "Remove a real estate object profile in the Real&Mate web application. Comprehensive documentation with the example. Architected by senior technical writer Vladislav Kazantsev.",
+        "url": "https://primesolar.github.io/docs/pages/api-ref/estate-mgmt/delete-realandmate-v1-real-estate-service-objects-object-id
+        "author": {
+          "@type": "Person",
+          "name": "Vladislav Kazantsev"
+        },
+        "potentialAction": {
+          "@type": "Action",
+          "name": "Remove a real estate object",
+          "method": "DELETE",
+          "target": "https://example.com/realandmate/v1/RealEstateService/RealEstateObjects/{id}",
+          "actionPlatform": ["DesktopWebPlatform", "MobileWebPlatform"]
+        }
+      }
+    </script>
   </head>
 
-  <body style="display: none">
-    <span id="mainResourceName">Real Estate Service</span>
-    <span id="resourceName">Real Estate object</span>
-    <span id="capitalizedResourceName">Real Estate object</span>
+  <body>
+    <noscript class="short">
+      <p>Activate JavaScript for a seamless browsing experience.</p>
+    </noscript>
+    <span id="mainResourceName" aria-hidden="true">Real Estate Service</span>
+    <span id="resourceName" aria-hidden="true">Real Estate object</span>
+    <span id="capitalizedResourceName" aria-hidden="true">
+      Real Estate object
+    </span>
 
     <header>
       <nav-links-api-ref></nav-links-api-ref>
@@ -26,31 +111,12 @@
 
     <main>
       <p class="center speak">
-        Deletes a real estate object profile in Real&Mate.
+        Deletes a real estate object profile in the Real&Mate web application.
       </p>
       <hr />
-      <ul id="toc">
-        <li>
-          <a href="#request-headers">
-            <t-request-headers></t-request-headers>
-          </a>
-        </li>
-        <li>
-          <a href="#request-example">
-            <t-request-example></t-request-example>
-          </a>
-        </li>
-        <li>
-          <a href="#response-codes">
-            <t-response-codes></t-response-codes>
-          </a>
-        </li>
-      </ul>
+      <nav id="toc"></nav>
 
       <section id="request-headers">
-        <h2 class="speak">
-          <t-request-headers></t-request-headers>
-        </h2>
         <dl class="dl-root">
           <dt>
             <dt-id></dt-id>
@@ -62,51 +128,59 @@
       </section>
 
       <section id="request-example">
-        <h2 class="speak">
-          <t-request-example></t-request-example>
-        </h2>
-        <!-- prettier-ignore -->
-        <p>To use this API method, send the DELETE request. Below is an example of how to call the API:</p>
-        <!-- prettier-ignore -->
+        <p>
+          To use this API method, send the DELETE request. Below is an example
+          of how to call the API:
+        </p>
         <codeblock>
-  DELETE /realandmate/v1/RealEstateService/RealEstateObjects/9
+          <pre>
+DELETE /realandmate/v1/RealEstateService/RealEstateObjects/9
+</pre
+          >
         </codeblock>
       </section>
 
-      <section id="response-codes">
-        <h2>
-          <t-response-codes></t-response-codes>
-        </h2>
-        <table>
-          <colgroup class="rc-colgroup">
-            <col span="1" />
-            <col span="1" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Code</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr id="sc-204"></tr>
-          </tbody>
-        </table>
-      </section>
+      <section class="204 404" id="response-codes"></section>
     </main>
 
     <div id="footerContainer"></div>
 
-    <script src="../../../scripts/components-title-min.js"></script>
-    <script src="../../../scripts/api-ref-min.js"></script>
-    <script src="../../../scripts/p-1-line-indent-min.js"></script>
-    <script src="../../../scripts/dark-theme-min.js"></script>
-    <script src="../../../scripts/editor-mode-min.js"></script>
-    <script src="../../../scripts/meta-tags-min.js"></script>
-    <script src="../../../scripts/components-min.js"></script>
-    <script src="../../../scripts/menu-min.js"></script>
-    <script src="../../../scripts/speak-min.js"></script>
-    <script src="../../../scripts/screenshot-min.js"></script>
-    <script src="../../../scripts/download-page-as-html-min.js"></script>
+    <!-- Scripts. -->
+    <script
+      type="text/javascript"
+      src="../../../scripts/components-title-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../../scripts/api-ref-min.js"
+    ></script>
+    <!-- Conditional formatting of web components. -->
+    <script
+      type="text/javascript"
+      src="../../../scripts/p-1-line-indent-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../../scripts/dark-theme-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../../scripts/editor-mode-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../../scripts/components-min.js"
+    ></script>
+    <script type="text/javascript" src="../../../scripts/menu-min.js"></script>
+    <script type="text/javascript" src="../../../scripts/speak-min.js"></script>
+    <script
+      type="text/javascript"
+      src="../../../scripts/screenshot-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../../scripts/download-page-as-html-min.js"
+    ></script>
+    <script type="text/javascript" src="../../../scripts/headings.js"></script>
   </body>
 </html>

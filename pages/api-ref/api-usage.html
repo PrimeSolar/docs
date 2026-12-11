@@ -175,8 +175,8 @@
           browser history, and other systems.
         </p>
         <p>
-          For an interactive request, <code>curl</code> can prompt for the
-          password:
+          For an interactive request, <code>curl</code> prompts for the API key
+          secret:
         </p>
 
         <codeblock>
@@ -198,9 +198,8 @@ curl --user "500000" \
         </codeblock>
 
         <p>
-          Enter your API key secret when prompted. Replace
-          <code>&lt;API_VERSION></code> and <code>&lt;RESOURCE_PATH></code> with
-          the actual values.
+          Replace <code>&lt;API_VERSION></code> and
+          <code>&lt;RESOURCE_PATH></code> with the actual values.
         </p>
         <p>
           Store credentials in a secrets manager or your deployment platform's
@@ -240,36 +239,6 @@ curl --user "500000:EXAMPLE721asv7token" \
             operation.
           </p>
         </note>
-
-        <p>
-          You can also authenticate with an API key secret, if enabled for your
-          account:
-        </p>
-
-        <codeblock>
-          <pre>
-curl --user "$ACCOUNT_ID:$API_KEY_SECRET" \
-"https://example.com/realandmate/&lt;API_VERSION>/&lt;RESOURCE_PATH>"
-</pre
-          >
-        </codeblock>
-
-        <p>Example:</p>
-
-        <codeblock>
-          <pre>
-curl --user "500000:${EXAMPLE721asv7secret}" \
-"https://example.com/realandmate/v1/RealEstateService/RealEstateObjects/5000000"
-</pre
-          >
-        </codeblock>
-
-        <p>
-          The API key must be the appropriate type for the operation. The
-          current documentation identifies <code>Base</code> keys for account
-          access and <code>Base</code> keys for certain requests that include an
-          account identifier in the path.
-        </p>
       </section>
 
       <section id="how-realandmates-api-uses-webhooks">

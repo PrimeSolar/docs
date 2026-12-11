@@ -86,100 +86,224 @@
   </head>
 
   <body>
-    <noscript
-      >Enable JavaScript for a complete experience on this webpage.</noscript
-    >
+    <noscript class="short">
+      <p>Please enable JavaScript for a complete experience on this webpage.</p>
+    </noscript>
     <header>
       <nav-links-api-ref></nav-links-api-ref>
       <h1 class="title speak">API Usage</h1>
     </header>
 
     <main>
-      <ul id="toc">
-        <li><a href="#what-is-a-rest-api">About REST API</a></li>
-        <li><a href="#authenticate-with-http">Authenticate with HTTP</a></li>
-        <li>
-          <a href="#how-realandmates-api-uses-webhooks">
-            How Real&Mate's API Uses Webhooks
-          </a>
-        </li>
-      </ul>
+      <nav>
+        <ul id="toc">
+          <li><a href="#about-the-rest-api">About the REST API</a></li>
+          <li><a href="#authenticate-with-http">Authenticate with HTTP</a></li>
+          <li>
+            <a href="#how-realandmates-api-uses-webhooks">
+              How Real&Mate's API Uses Webhooks
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <section id="about-the-rest-api">
+        <details>
+          <summary class="arrow">About the REST API</summary>
+          <p>
+            API stands for Application Programming Interface. An API is a
+            collection of rules that allows programs to communicate with each
+            other, exchanging data and functionality across the Internet in a
+            consistent format.
+          </p>
 
-      <section id="what-is-a-rest-api">
-        <h2 class="speak">About REST API</h2>
-        <!-- prettier-ignore -->
-        <p>API is an abbreviation for "Application Programming Interface". An API is a set of rules that lets programs talk to each other, exposing data and functionality across the Internet in a consistent format.</p>
-        <!-- prettier-ignore -->
-        <p>REST stands for "<a href="https://restfulapi.net/" target="_blank" rel="noopener noreferrer">Representational State Transfer</a>". This is an architectural pattern that describes how distributed systems can expose a consistent interface. When people use the term "REST API", they are generally referring to an API accessed using the HTTP protocol at a predefined set of URLs.</p>
-        <!-- prettier-ignore -->
-        <p>These URLs represent various resources&nbsp;&mdash; any information accessed at that location, that can be returned as JSON, HTML, or media. Often resources have one or more methods that can be performed on them over HTTP, like <code>GET</code>, <code>POST</code>, <code>PUT</code>, and <code>DELETE</code>. The action represented by the first and last of these is clear, but <code>POST</code> and <code>PUT</code> have specific meanings. How they're defined may seem sophisticated, but the common rule is: use <code>POST</code> to create resources, and <code>PUT</code> to update resources.</p>
-        <!-- prettier-ignore -->
-        <p>Real&Mate, for example, provides many separate REST APIs for managing the application, retrieving information about real estate objects, adding new real estate objects and a whole lot more. In Real&Mate ecosystem, each service has its own API, and at the same time you will work with each of them in roughly the same way, directly over HTTP.</p>
+          <p>
+            REST stands for Representational State Transfer. This is an
+            architectural style (a named set of constraints) that describes how
+            distributed hypermedia systems can expose a consistent interface. It
+            is one of the most widely used approaches for building web-based
+            APIs.
+          </p>
+
+          <p>
+            A REST API is a web API that follows REST constraints. REST does not
+            require HTTP, and at the same time almost every REST API uses HTTP.
+            It is also called a RESTful API. When people use the term REST API,
+            they are generally referring to an API accessed using the HTTP
+            protocol and its methods at a predefined set of URLs. These URLs
+            represent various resources&nbsp;&mdash; any information accessed at
+            that location, that can be returned as JSON, HTML, or media. Often
+            resources have one or more methods that can be performed on them
+            over HTTP.
+          </p>
+
+          <p>
+            Common HTTP methods include <code>GET</code>, <code>POST</code>,
+            <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code>. The
+            action represented by the first and last of these is clear, while
+            <code>POST</code>, <code>PUT</code>, and <code>PATCH</code> have
+            specific meanings. How they're defined may seem sophisticated, but
+            the common rule is: use <code>POST</code> to create resources,
+            <code>PUT</code> to replace resources, and <code>PATCH</code> to
+            partially update resources.
+          </p>
+
+          <p>
+            Real&Mate, for example, provides multiple separate REST API methods
+            for managing the application, retrieving information about real
+            estate objects, adding new real estate objects, and a whole lot
+            more. In the Real&Mate ecosystem, each service has its own API
+            routes and capabilities, and at the same time you will work with
+            each of them in roughly the same way, directly over HTTP.
+          </p>
+        </details>
       </section>
 
       <section id="authenticate-with-http">
         <h2 class="speak">Authenticate with HTTP</h2>
-        <!-- prettier-ignore -->
-        <p>Real&Mate supports <a href="https://en.wikipedia.org/wiki/Basic_access_authentication" target="_blank" rel="noopener noreferrer">HTTP Basic authentication</a>. This allows you to protect URLs on your web server so that only you and Real&Mate can access them. In order to authenticate with HTTP, you may provide a username and password with the following URL format:</p>
-        <!-- prettier-ignore -->
+
+        <p>
+          Real&Mate supports
+          <a
+            href="https://en.wikipedia.org/wiki/Basic_access_authentication"
+            target="_blank"
+            rel="noopener noreferrer"
+            >HTTP Basic authentication</a
+          >. Requests to the Real&Mate API must include your credentials in the
+          standard HTTP Authorization header, which ensures that only your
+          account can access its resources. Send requests over HTTPS. Do not
+          specify your credentials in URLs, since they could be exposed in logs,
+          browser history, and other systems.
+        </p>
+        <p>
+          For an interactive request, <code>curl</code> can prompt for the
+          password:
+        </p>
+
         <codeblock>
-https://username:password@api.realandmate.com/yyyy-mm-dd/your_desired_path
+          <pre>
+curl --user "&lt;YOUR_ACCOUNT_ID>" \
+"https://example.com/realandmate/&lt;API_VERSION>/&lt;RESOURCE_PATH>"
+</pre
+          >
         </codeblock>
+
         <p>Example:</p>
-        <!-- prettier-ignore -->
+
         <codeblock>
-https://johndoe:hashedpassword@api.realandmate.com/<current-date></current-date>/realandmate/v1/RealEstateService/RealEstateObjects/1
+          <pre>
+curl --user "500000" \
+"https://example.com/realandmate/v1/RealEstateService/RealEstateObjects/5000000"
+</pre
+          >
         </codeblock>
-        <!-- prettier-ignore -->
-        <p>For HTTP Basic authentication, you will use your Real&Mate account ID as your username and your authentication token as your password:</p>
-        <!-- prettier-ignore -->
+
+        <p>
+          Enter your API key secret when prompted. Replace
+          <code>&lt;API_VERSION></code> and <code>&lt;RESOURCE_PATH></code> with
+          the actual values.
+        </p>
+        <p>
+          Store credentials in a secrets manager or your deployment platform's
+          protected secret store. Set them as environment variables in the
+          runtime environment, then use them in the request:
+        </p>
+
         <codeblock>
-curl -G https://api.realandmate.com/yyyy-mm-dd/Accounts \ -u
-'&lt;YOUR_ACCOUNT_ID&gt;:&lt;YOUR_AUTH_TOKEN&gt;'
+          <pre>
+curl --user "$ACCOUNT_ID:$API_KEY_SECRET" \
+"https://example.com/realandmate/&lt;API_VERSION>/&lt;RESOURCE_PATH>"
+</pre
+          >
         </codeblock>
+
         <p>Example:</p>
-        <!-- prettier-ignore -->
+
         <codeblock>
-curl -G https://api.realandmate.com/<current-date></current-date>/Accounts \ -u
-'7777777:73d0f8example721asv7token'
+          <pre>
+curl --user "500000:EXAMPLE721asv7token" \
+"https://example.com/realandmate/v1/RealEstateService/RealEstateObjects/5000000"
+</pre
+          >
         </codeblock>
-        <!-- prettier-ignore -->
-        <p>If you want to use API keys to authenticate instead of your Real&Mate account ID and authentication token, then use the API key as your username and your API key's Secret as your password:</p>
-        <!-- prettier-ignore -->
+
+        <p>
+          Do not commit credentials to source control or include real
+          credentials anywhere.
+        </p>
+
+        <note>
+          <p>
+            When using API key authentication with HTTP Basic authentication,
+            use your account identifier as the username and the API key's secret
+            as the password. Do not use the API key identifier in place of the
+            secret. The API key must be of the appropriate type for the
+            operation.
+          </p>
+        </note>
+
+        <p>
+          You can also authenticate with an API key secret, if enabled for your
+          account:
+        </p>
+
         <codeblock>
-curl -G https://api.realandmate.com/yyyy-mm-dd/Accounts \ -u
-'&lt;YOUR_API_KEY&gt;:&lt;YOUR_API_KEY_SECRET&gt;'
+          <pre>
+curl --user "$ACCOUNT_ID:$API_KEY_SECRET" \
+"https://example.com/realandmate/&lt;API_VERSION>/&lt;RESOURCE_PATH>"
+</pre
+          >
         </codeblock>
+
         <p>Example:</p>
-        <!-- prettier-ignore -->
+
         <codeblock>
-curl -G https://api.realandmate.com/<current-date></current-date>/Accounts \ -u
-'1234567890:sk1234567890'
+          <pre>
+curl --user "500000:${EXAMPLE721asv7secret}" \
+"https://example.com/realandmate/v1/RealEstateService/RealEstateObjects/5000000"
+</pre
+          >
         </codeblock>
-        <!-- prettier-ignore -->
-        <p>The API key type has to be created as <code>Base</code> for the above command to access your accounts. Keys of type <code>Common</code> can only be used on commands where you also provide the Account ID as part of the API:</p>
-        <!-- prettier-ignore -->
-        <codeblock>
-curl -X GET https://api.realandmate.com/yyyy-mm-dd/Accounts \
-'&lt;YOUR_ACCOUNT_ID&gt;/Applications-min.json' \ -u
-$'&lt;YOUR_API_KEY&gt;:&lt;YOUR_API_KEY_SECRET&gt;'
-        </codeblock>
-        <p>Example:</p>
-        <!-- prettier-ignore -->
-        <codeblock>
-curl -X GET https://api.realandmate.com/<current-date></current-date>/Accounts \
-'7777777/Applications-min.json' \ -u $'1234567890:sk1234567890'
-        </codeblock>
-        <!-- prettier-ignore -->
-        <p>Real&Mate will authenticate to your web server using the provided username and password and will remain logged in for the duration of the action.</p>
+
+        <p>
+          The API key must be the appropriate type for the operation. The
+          current documentation identifies <code>Base</code> keys for account
+          access and <code>Base</code> keys for certain requests that include an
+          account identifier in the path.
+        </p>
       </section>
 
       <section id="how-realandmates-api-uses-webhooks">
         <h2 class="speak">How Real&Mate's API Uses Webhooks</h2>
-        <!-- prettier-ignore -->
-        <p><a href="webhooks.html">Webhooks</a> are user-defined HTTP callbacks triggered by an event in a web application. The Real&Mate uses webhooks to let your application know when events happen, like adding a new real estate object or updating an existing one. Webhooks are triggered asynchronously.</p>
-        <!-- prettier-ignore -->
-        <p>When the webhook event occurs, Real&Mate makes an HTTP request (usually <code>GET</code> or <code>POST</code>) to the URL you have configured for your webhook. A Real&Mate's request to your application includes details of the event like the body of an log entry or the updated real estate parameters. Your application can then perform whatever logic is necessary, then reply to the Real&Mate with a response containing the instructions you'd like Real&Mate to perform.</p>
+        <p>
+          <a href="webhooks.html">Webhooks</a> are user-defined HTTP callbacks
+          triggered by an event in a web application. Real&Mate uses webhooks to
+          let your application receive notifications about events, such as
+          adding a new real estate object or updating an existing one, without
+          repeatedly polling the API. Webhooks are delivered asynchronously, so
+          your application should not expect Real&Mate to wait on your
+          processing or rely on a single delivery attempt. For timeouts, retry
+          behavior, and deduplication, see
+          <a
+            href="/docs/pages/api-ref/webhooks.html#delivery-retries-and-deduplication"
+            >Delivery, Retries, and Deduplication</a
+          >.
+        </p>
+
+        <p>
+          When a webhook event occurs, Real&Mate sends an HTTP request to the
+          URL you configured for your webhook. Each webhook request includes an
+          HTTP <code>Authorization</code> header with Basic Auth credentials.
+          Real&Mate does not expect your server to send credentials back; your
+          webhook handler should validate the incoming Basic Auth credentials
+          against <code>RM_ACCOUNT_ID</code> and <code>RM_API_KEY_SECRET</code>.
+        </p>
+        <p>
+          Your application can perform the necessary processing and return any
+          2xx status code to acknowledge receipt. Real&Mate checks only the
+          status code. It ignores the response body, so the body cannot provide
+          instructions to Real&Mate. This keeps the webhook contract clear and
+          helps integrations remain predictable and reliable.
+        </p>
       </section>
     </main>
 
@@ -213,10 +337,6 @@ curl -X GET https://api.realandmate.com/<current-date></current-date>/Accounts \
     <script
       type="text/javascript"
       src="../../scripts/components-min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="../../scripts/meta-tags-min.js"
     ></script>
     <script
       type="text/javascript"

@@ -80,12 +80,15 @@ if (tables.length > 0) {
 /** The current date in the YYYY-MM-DD format. */
 
 const getCurrentDate = () => {
-  const today = new Date(); // Get the current date. */
-  const year = today.getFullYear(); // Get the full year (YYYY). */
-  const month = String(today.getMonth() + 1).padStart(2, "0"); // Get the month (MM). */
-  const day = String(today.getDate()).padStart(2, "0"); // Get the day (DD). */
+  const today = new Date(); /** Get the current date. */
+  const year = today.getFullYear(); /** Get the full year (YYYY). */
+  const month = String(today.getMonth() + 1).padStart(
+    2,
+    "0"
+  ); /** Get the month (MM). */
+  const day = String(today.getDate()).padStart(2, "0"); /** Get the day (DD). */
 
-  return `${year}-${month}-${day}`; // Format the date as YYYY-MM-DD. */
+  return `${year}-${month}-${day}`; /** Format the date as YYYY-MM-DD. */
 };
 
 for (let currentDate of document.querySelectorAll("current-date")) {
@@ -118,13 +121,13 @@ if (notes) {
   for (let x of notes) {
     /** Define the "Note" web component content. */
     x.innerHTML =
-      `<img alt="Note:" title="Note" name="note" class="img-inline" src="assets/note.jpg" />&nbsp;<strong>Note</strong>` +
+      `<img alt="" title="Note" name="note" class="img-inline" src="/docs/assets/note.jpg" />&nbsp;<strong>Note</strong>` +
       x.innerHTML;
   }
 }
 
 /** The footer. */
-footerContainer = document.querySelector("#footerContainer");
+const footerContainer = document.querySelector("#footerContainer");
 const year = new Date().getFullYear();
 function footerContainerF(e) {
   e &&
@@ -136,7 +139,9 @@ function footerContainerF(e) {
 footerContainerF(footerContainer);
 
 /** The footer lower with more content. */
-footerContainerLowerMC = document.querySelector("#footerContainerLowerMC");
+const footerContainerLowerMC = document.querySelector(
+  "#footerContainerLowerMC"
+);
 function footerContainerLowerMCF(e) {
   e &&
     /** Define the footer content. */
@@ -147,7 +152,9 @@ function footerContainerLowerMCF(e) {
 footerContainerLowerMCF(footerContainerLowerMC);
 
 /** The footer lower with less Content. */
-footerContainerLowerLC = document.querySelector("#footerContainerLowerLC");
+const footerContainerLowerLC = document.querySelector(
+  "#footerContainerLowerLC"
+);
 function footerContainerLowerLCF(e) {
   e &&
     /** Define the footer content. */

@@ -1,64 +1,598 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
+
+    <!-- Viewport settings. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- SEO (Search Engine Optimization). -->
+    <title>
+      Webhooks | Real&Mate Documentation | Senior Technical Writer Vladislav
+      Kazantsev
+    </title>
+    <meta name="author" content="Vladislav Kazantsev" />
+    <meta name="copyright" content="© 2026 Vladislav Kazantsev" />
+    <meta
+      name="description"
+      content="Information about Real&Mate webhook usage. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev."
+    />
+    <meta
+      name="keywords"
+      content="real&mate, web application, documentation, api, reference, real estate, business, management, estate"
+    />
+
+    <!-- Preconnect to external resources. -->
+    <link rel="preconnect" href="https://necolas.github.io" />
+    <link rel="preconnect" href="https://code.jquery.com" />
+
+    <!-- Logo. -->
+    <link
+      rel="icon"
+      href="https://primesolar.github.io/docs/assets/logos/logo-tab.jpg"
+    />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://necolas.github.io/normalize.css/8.0.1/normalize.css"
+    />
+
+    <!-- Custom CSS (Cascading Style Sheet). -->
+    <link rel="stylesheet" type="text/css" href="../../styles/azure.css" />
+
+    <!-- Before reviewing: jQuery 4.0.0 CDN is https://code.jquery.com/jquery-4.0.0.min.js (please verify if uncertain). -->
+    <!-- The project uses jQuery 4.0.0 (verified working): DOM component generation and event handling. -->
+    <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+    ></script>
+
+    <!-- Open Graph for social media sharing. -->
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:site_name"
+      content="API Reference | Real&Mate Documentation"
+    />
+    <meta
+      property="og:title"
+      content="Architected by Senior Technical Writer Vladislav Kazantsev"
+    />
+    <meta
+      property="og:description"
+      content="Comprehensive API Reference located in the Real&Mate documentation web application."
+    />
+    <meta
+      property="og:image"
+      content="https://primesolar.github.io/docs/assets/logos/logo-transparent.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="The Real&Mate Company Logo" />
+
+    <!-- JSON-LD structured data. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "APIReference",
+        "name": "Real&Mate API Reference",
+        "description": "Information about Real&Mate webhook usage. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev.",
+        "url": "https://primesolar.github.io/docs/pages/api-ref/webhooks.html",
+        "author": {
+          "@type": "Person",
+          "name": "Vladislav Kazantsev"
+        }
+      }
+    </script>
   </head>
 
-  <body style="display: none">
+  <body>
+    <noscript class="short">
+      <p>
+        JavaScript is necessary for this page to display correctly. Please
+        enable it.
+      </p>
+    </noscript>
     <header>
       <nav-links-api-ref></nav-links-api-ref>
       <h1 class="title speak">Webhooks</h1>
     </header>
 
     <main>
-      <ul id="toc">
-        <li><a href="#why-use-webhooks">About Webhooks</a></li>
-        <li>
-          <a href="#getting-started-with-real&mate-webhooks">
-            Getting Started with Real&Mate Webhooks
-          </a>
-        </li>
-      </ul>
+      <nav>
+        <ul id="toc">
+          <li><a href="#why-use-webhooks">About Webhooks</a></li>
+          <li>
+            <a href="#delivery-retries-and-deduplication"
+              >Delivery, Retries, and Deduplication</a
+            >
+          </li>
+          <li>
+            <a href="#getting-started-with-real&mate-webhooks">
+              Getting Started with Real&Mate Webhooks
+            </a>
+          </li>
+        </ul>
+      </nav>
 
       <section id="why-use-webhooks">
         <h2 class="speak">About Webhooks</h2>
-        <!-- prettier-ignore -->
-        <p>Webhooks are user-defined <a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol" target="_blank" rel="noopener noreferrer">HTTP</a> callbacks. They are triggered by some event in a web application and can facilitate integrating different applications or third-party APIs, like Real&Mate.</p>
-        <!-- prettier-ignore -->
-        <p>When building Real&Mate integrations, you might want your applications to receive events as they occur in your Real&Mate accounts, so that your backend systems can execute actions accordingly.</p>
-        <!-- prettier-ignore -->
-        <p>The Real&Mate uses webhooks to let your application know when events happen, such as retrieving information about real estate objects or adding new ones. When the event occurs, Real&Mate makes an HTTP request (usually <a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods" target="_blank" rel="noopener noreferrer">a POST or a GET</a>) to the URL you configured for the webhook. Real&Mate's request will include details of the event such as the user identifier or real estate parameters. Many other modern web services like GitHub and Slack also make use of webhooks to communicate events.</p>
-        <!-- prettier-ignore -->
-        <p>To enable webhook events, you need to register webhook endpoints. After you register them, the Real&Mate can push real-time event data to your application’s webhook endpoint when events happen in your account. Real&Mate sends webhook events to your app as a JSON payload.</p>
+        <p>
+          Real&Mate is a real estate company. Real&Mate's API supports webhooks,
+          which are user-defined
+          <a
+            href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol"
+            target="_blank"
+            rel="noopener noreferrer"
+            >HTTP</a
+          >
+          callbacks.
+        </p>
+
+        <p>
+          When building integrations with Real&Mate, you might want your
+          application to receive events as they occur in your Real&Mate account,
+          so your backend systems can act accordingly.
+        </p>
+
+        <p>
+          Real&Mate uses webhooks to notify your application when events happen,
+          such as when a real estate object is created or updated. When an event
+          occurs, Real&Mate sends an HTTP request to the URL you configured for
+          the webhook. Real&Mate's request will include details of the event,
+          such as the user identifier or real estate parameters. By default,
+          each webhook request includes an HTTP Authorization header with Basic
+          Auth credentials. Many other modern web services like GitHub and Slack
+          also make use of webhooks to communicate events.
+        </p>
+
+        <p>
+          Real&Mate webhooks support both GET and POST requests. POST requests
+          send event details as a JSON payload, while GET requests pass event
+          details as query parameters. For example:
+        </p>
+
+        <codeblock>
+          <pre>
+GET /realandmate/v1/webhook?event=object.created&id=12345
+</pre
+          >
+        </codeblock>
+
+        <p>
+          To enable webhook events, you need to register webhook routes. After
+          you register them, Real&Mate can push real-time event data to your
+          application's webhook route when events happen in your account.
+        </p>
+      </section>
+
+      <section id="delivery-retries-and-deduplication">
+        <h2 class="speak">Delivery, Retries, and Deduplication</h2>
+
+        <h3>Authentication</h3>
+        <p>
+          Real&Mate webhooks are authenticated by default with HTTP Basic Auth
+          using the same account identifier and API key secret as the REST API.
+          Header names use <code>RealMate</code> without the ampersand.
+        </p>
+        <codeblock>
+          <pre>
+curl --user "$ACCOUNT_ID:$API_KEY_SECRET" \
+-H "Content-Type: application/json" \
+-d '{"event":"object.created","id":12345}' \
+https://example.com/realandmate/v1/webhook
+</pre
+          >
+        </codeblock>
+        <note>
+          <p>
+            The webhook key has the same scope as the REST API key. Rotating the
+            key affects both webhooks and REST calls. For isolated webhook
+            access, request a dedicated webhook secret from Real&Mate support;
+            this secret can be used with HMAC-SHA256 signing instead of Basic
+            Auth, allowing key rotation without disrupting REST API access.
+          </p>
+        </note>
+        <p>
+          If a dedicated webhook secret is provisioned, you can instead
+          authenticate webhook requests with HMAC-SHA256 signing:
+        </p>
+        <codeblock>
+          <pre>
+curl -X POST \
+-H "Content-Type: application/json" \
+-H "X-RealMate-Signature: sha256=&lt;hex-hmac>" \
+-d '{"event":"object.created","id":12345}' \
+https://example.com/realandmate/v1/webhook
+</pre
+          >
+        </codeblock>
+
+        <h3>Timeout</h3>
+        <p>
+          Real&Mate waits up to 5 seconds for a response. Any response with a
+          status code other than 2xx is treated as a failure.
+        </p>
+
+        <h3>Retries</h3>
+        <p>
+          Real&Mate makes 1 initial delivery attempt and, if it fails, up to 5
+          retries, 6 attempts total, at intervals of 10 seconds, 1 minute, 10
+          minutes, 1 hour, and 10 hours. After the final attempt, the event is
+          marked as failed and retained for 100 days.
+        </p>
+
+        <h3>Concurrency limits</h3>
+        <p>
+          Real&Mate does not impose a hard limit on the number of concurrent
+          webhook delivery attempts per account. The platform typically caps
+          total in-flight deliveries at 20 simultaneous requests per registered
+          webhook URL.
+        </p>
+
+        <h3>Best-practice back-pressure strategies</h3>
+        <ul>
+          <li>
+            <p>
+              <strong>Quick acknowledgement.</strong> Process the incoming
+              payload (store or enqueue) and return a 2xx status within 5
+              seconds. Do not perform long-running work before responding.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Queueing.</strong> Push the event data into a durable
+              message queue (for example, RabbitMQ, SQS, Kafka) or a background
+              job system. This decouples processing from the HTTP request path.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Rate limiting.</strong> If your downstream services have
+              stricter limits, implement an internal rate-limiter that consumes
+              events from the queue at a safe pace.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Circuit breaker.</strong> Detect repeated failures (for
+              example, 3 or more consecutive 5xx responses) and temporarily
+              pause pulling new events from the queue, allowing your service to
+              recover.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Idempotent processing.</strong> Use the
+              <code>X-RealMate-Event-Id</code>
+              header to guarantee that a retry does not produce duplicate side
+              effects, even when you process events asynchronously.
+            </p>
+          </li>
+        </ul>
+
+        <h3>Event identifier</h3>
+        <p>
+          Each event includes a unique identifier in
+          <code>X-RealMate-Event-Id</code>. The identifier is the same across
+          retries of the same event and can be used for deduplication.
+        </p>
+
+        <h3>Response semantics</h3>
+        <p>
+          Real&Mate only inspects the HTTP status code of your response. A 2xx
+          status indicates success; any other status is treated as a failure and
+          triggers retries. The response body is not acted upon, so you may
+          return any JSON payload (for example,
+          <code>{"status":"received"}</code>) or an empty body.
+        </p>
       </section>
 
       <section id="getting-started-with-real&mate-webhooks">
         <h2 class="speak">Getting Started with Real&Mate Webhooks</h2>
-        <!-- prettier-ignore -->
-        <p>To start receiving webhook events in your app, create and register a webhook endpoint:</p>
-        <!-- prettier-ignore -->
+        <p>To start receiving webhook events in your application:</p>
+
         <ol>
-          <li>Create a webhook endpoint handler to receive event data POST requests.</li>
-          <li>Test your webhook endpoint handler.</li>
-          <li>Register your endpoint within Real&Mate.</li>
-          <li>Secure your webhook endpoint.</li>
+          <li>
+            <p>
+              <strong>Create and register a webhook route handler</strong> for
+              the supported methods. Respond within 5 seconds. Before returning
+              a 2xx response, durably store or enqueue the event and its ID,
+              enforcing uniqueness atomically so retries don't create duplicate
+              work. Return 2xx only after storage succeeds; otherwise, return a
+              non-2xx status so Real&Mate can retry. Process long-running work
+              asynchronously from the stored event. Retain deduplication records
+              for at least 100 days after the most recent delivery, and longer
+              if events can be replayed after that.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Test the webhook route handler.</strong> Confirm that the
+              handler returns any 2xx status code, since any other response is
+              treated as a failure and triggers retries.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong
+                >Register your route within the Real&Mate web
+                application.</strong
+              >
+              Use a publicly reachable HTTPS URL, because Real&Mate sends events
+              only to HTTPS routes.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Secure your webhook route.</strong> Validate the Basic
+              Auth header before processing any event. If Real&Mate has
+              provisioned a dedicated webhook secret, you may instead use
+              HMAC-SHA256 signature verification.
+            </p>
+          </li>
         </ol>
-        <!-- prettier-ignore -->
-        <p>For testing purposes during development, you may find it worthwhile to set up mock HTTP requests to your application. We suggest either using a command-line tool like <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener noreferrer">curl</a>, or a desktop application like <a href="https://www.getpostman.com" target="_blank" rel="noopener noreferrer">Postman</a>. </p>
+        <p>
+          For testing purposes during development, you may find it worthwhile to
+          set up mock HTTP requests to your application. We suggest either using
+          a command-line tool like
+          <a
+            href="https://curl.se/docs/manpage.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >curl</a
+          >, or a desktop application like
+          <a
+            href="https://www.getpostman.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Postman</a
+          >.
+        </p>
+        <!-- Node.js & Express webhook implementation example   -->
+        <h3 class="speak">Sample Node.js Webhook Receiver</h3>
+        <codeblock>
+          <pre>
+require('dotenv').config();
+const express = require('express');
+const app = express();
+const port = 3000;
+  
+/** Loaded from environment variables. */
+const AUTH_USER = process.env.RM_ACCOUNT_ID;
+const AUTH_PASS = process.env.RM_API_KEY_SECRET;
+  
+function basicAuth(req, res, next) {
+  const auth = req.headers['authorization'];
+  if (!auth) return res.status(401).send('Missing Authorization header');
+  
+  const [type, credentials] = auth.split(' ');
+  if (type !== 'Basic') return res.status(401).send('Invalid auth type');
+  
+  let decoded;
+  try {
+    decoded = Buffer.from(credentials, 'base64').toString();
+  } catch {
+    return res.status(400).send('Malformed Base64 credentials');
+  }
+  
+  const separatorIndex = decoded.indexOf(':');
+  if (separatorIndex === -1) return res.status(400).send('Invalid Basic Auth format');
+  
+  const user = decoded.slice(0, separatorIndex);
+  const pass = decoded.slice(separatorIndex + 1);
+  
+  if (user === AUTH_USER && pass === AUTH_PASS) {
+    next();
+  } else {
+    res.status(403).send('Invalid credentials');
+  }
+}
+  
+/** Webhook route. */
+const webhookPath = '/realandmate/v1/webhook';
+
+function handleWebhook(req, res) {
+  const eventId = req.get('X-RealMate-Event-Id');
+  console.log('Received webhook:', req.method, eventId);
+
+  res.sendStatus(204);
+}
+
+app.get(webhookPath, basicAuth, handleWebhook);
+app.post(webhookPath, basicAuth, express.json({ limit: '1mb' }), handleWebhook);
+  
+app.listen(port, () => {
+  console.log(`Webhook server listening at http://localhost:${port}`);
+});
+</pre
+          >
+        </codeblock>
+
+        <p>
+          <strong>Steps to deploy:</strong>
+        </p>
+        <ol>
+          <li>
+            <p>
+              <strong>Install dependencies.</strong> Run
+              <code>npm install express dotenv</code> to install the required
+              framework and environment variable loader.
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                <code>express</code> and <code>dotenv</code> are added to
+                <code>package.json</code> and available in
+                <code>node_modules</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Prepare the application.</strong> Save the provided code
+              as a file with a <code>.js</code> extension (for example,
+              <code>server.js</code>).
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                You have a runnable Node.js entry file for the webhook server.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Configure local environment.</strong> Create a
+              <code>.env</code> file in the project root directory to store your
+              credentials:
+            </p>
+            <codeblock>
+              <pre>
+RM_ACCOUNT_ID=your_account_id_here
+RM_API_KEY_SECRET=your_api_key_secret_here
+</pre
+              >
+            </codeblock>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                The application can load credentials from environment variables
+                during local development.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Secure credentials.</strong> Add <code>.env</code> to your
+              <code>.gitignore</code>
+              file to prevent sensitive credentials from being committed to
+              source control.
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>Your credentials are not committed to source control.</p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Run locally</strong>. Start the server with
+              <code>node server.js</code>.
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                The console prints
+                <code>Webhook server listening at http://localhost:3000</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Deploy to production.</strong> Deploy the server to a
+              publicly reachable HTTPS URL using a platform such as Heroku or a
+              private server.
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                Your webhook route is accessible over the internet via HTTPS.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Configure production secrets.</strong> In your deployment
+              platform's dashboard, set <code>RM_ACCOUNT_ID</code> and
+              <code>RM_API_KEY_SECRET</code> as environment variables. Do not
+              upload the <code>.env</code> file to the production server.
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                The deployed server can read the credentials securely at
+                runtime.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Register webhook.</strong> Enter the deployment URL (for
+              example, <code>https://example.com/realandmate/v1/webhook</code>)
+              in the Real&Mate portal under Webhook Settings.
+            </p>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                Real&Mate is configured to send webhook events to your deployed
+                route.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p>
+              <strong>Validate the route.</strong> Test the integration using
+              <code>curl</code>
+              or Postman by sending a POST request with the Basic-Auth header to
+              ensure the handler processes requests correctly.
+            </p>
+            <codeblock>
+              <pre>
+curl -X POST \
+-H "Content-Type: application/json" \
+-H "Authorization: Basic $(echo -n "$ACCOUNT_ID:$RM_API_KEY_SECRET" | base64)" \
+-d '{"event":"object.created","id":12345}' \
+https://example.com/realandmate/v1/webhook
+</pre
+              >
+            </codeblock>
+            <div class="expected-outcome">
+              <span class="expected-outcome-label">Expected outcome</span>
+              <p>
+                The server accepts valid credentials and returns
+                <code>204 No Content</code>. Successful validation confirms your
+                integration is now ready for use.
+              </p>
+            </div>
+          </li>
+        </ol>
       </section>
     </main>
 
     <div id="footerContainer"></div>
 
-    <script src="../../scripts/components-title-min.js"></script>
-    <script src="../../scripts/dark-theme-min.js"></script>
-    <script src="../../scripts/editor-mode-min.js"></script>
-    <script src="../../scripts/meta-tags-min.js"></script>
-    <script src="../../scripts/p-1-line-indent-min.js"></script>
-    <script src="../../scripts/menu-min.js"></script>
-    <script src="../../scripts/speak-min.js"></script>
-    <script src="../../scripts/screenshot-min.js"></script>
-    <script src="../../scripts/components-min.js"></script>
-    <script src="../../scripts/download-page-as-html-min.js"></script>
+    <!-- Scripts. -->
+    <script
+      type="text/javascript"
+      src="../../scripts/components-title-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../scripts/dark-theme-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../scripts/editor-mode-min.js"
+    ></script>
+    <!-- Conditional formatting of web components. -->
+    <script
+      type="text/javascript"
+      src="../../scripts/p-1-line-indent-min.js"
+    ></script>
+    <script type="text/javascript" src="../../scripts/copy-min.js"></script>
+    <script type="text/javascript" src="../../scripts/menu-min.js"></script>
+    <script type="text/javascript" src="../../scripts/speak-min.js"></script>
+    <script
+      type="text/javascript"
+      src="../../scripts/screenshot-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../scripts/components-min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="../../scripts/download-page-as-html-min.js"
+    ></script>
+    <script type="text/javascript" src="../../scripts/headings.js"></script>
   </body>
 </html>

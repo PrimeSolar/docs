@@ -1,27 +1,30 @@
-# Node modules
+# Dependencies
 node_modules/
 
 # Build output
 dist/
 build/
-coverage/
 public/
 
 # Logs
 *.log
+*.log.*
 logs/
-*.tgz
 
 # Environment variables
 .env
 .env.local
-.env.*.local
 .env.test
 .env.production
+.env.*.local
+env/
+venv/
 
 # IDE files
 .vscode/
+*.sublime-project
 *.sublime-workspace
+*.code-workspace
 .idea/
 *.iml
 
@@ -44,9 +47,31 @@ bower_components/
 # Yarn Integrity file
 .yarn-integrity
 
-# npm debug log
-npm-debug.log*
-yarn-debug.log*
+# Docker
+.dockercfg
+.docker/config.json
+
+# API keys, database passwords, tokens
+config/secrets.json
+config/credentials.json
+config/secrets.yml
+config/database.yml
+secrets.yml
+
+# AWS, GCP, Azure credentials
+.aws/credentials
+.aws/config
+.gcp/
+.azure/
+
+# SSH key
+id_rsa
+id_ed25519
+*.pem
+
+# Database backups with embedded passwords
+*.sql
+*.dump
 
 # Build artifacts
 *.tgz
@@ -74,24 +99,10 @@ coverage/
 *.d.ts
 
 # Miscellaneous
-*.swp
-*.swo
-*.sublime-project
-*.sublime-workspace
-*.bak
 *.orig
-*.log.*
-
-# IDE specific files
-*.code-workspace
-*.sublime-project
-*.sublime-workspace
-
-# Miscellaneous
 *.pid
 *.seed
 *.seed.*
-*.tgz
-*.zip
-*.tar
-*.tar.gz
+*.bak
+*.swo
+*.swp

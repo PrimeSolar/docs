@@ -24,8 +24,10 @@
 /** Loop through each codeblock and add "Copy" buttons to them. */
 const codeblocks = document.querySelectorAll("codeblock");
 /**
- * The script includes detailed comments
- * to support stakeholders with varying JS knowledge.
+ * The script includes detailed commentaries
+ * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+ * to show intentional logic decisions,
+ * and to improve maintainability.
  */
 codeblocks.forEach((codeblock) => {
   addCopyButtonToCodeblock(codeblock);

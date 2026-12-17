@@ -16,6 +16,12 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  /**
+   * The script includes detailed commentaries
+   * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+   * to show intentional logic decisions,
+   * and to improve maintainability.
+   */
   const editorModeButton = document.getElementById("editor-mode");
 
   function editorMode() {

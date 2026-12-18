@@ -454,6 +454,12 @@ summary.arrow {
   display: list-item;
 }
 
+summary p {
+  margin: 15px 0 0;
+  font-size: 14px;
+  line-height: 1;
+}
+
 details > ul {
   margin: 20px 0; /* Set the thickness for the margin area of the element. */
   padding: 0; /* Set the thickness for the padding area of the element. */
@@ -1807,8 +1813,6 @@ logo-img {
 }
 
 #toc > ul {
-  display: block; /* Specify the display behavior of the element. */
-  margin: 0;
   padding-top: 15px; /* Set the thickness for the top padding area of the element. */
   padding-right: 15px; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 5px; /* Set the thickness for the bottom padding area of the element. */
@@ -2606,6 +2610,8 @@ editor-button ~ speak-button #speakBtn {
   --hr-background: #1a1a1a;
   --html-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --input-type-checkbox-filter: invert(0) hue-rotate(0) brightness(1);
+  --summary-color: #007fff; /* Set the color for the background of the element. */
+  --summary-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --tbody-tr-nth-child-even-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --td-border-bottom: 1px solid #dddddd;
   --th-border-bottom: 1px solid #dddddd;
@@ -2673,6 +2679,8 @@ editor-button ~ speak-button #speakBtn {
     --hr-background: #555555;
     --html-background-color: #222222; /* Set the color for the background of the element. */
     --input-type-checkbox-filter: invert(100%) hue-rotate(18deg) brightness(1.7);
+    --summary-color: #ffffff; /* Set the color for the background of the element. */
+    --summary-background-color: #2f2f2f; /* Set the color for the background of the element. */
     --tbody-tr-nth-child-even-background-color: #2a2a2a; /* Set the color for the background of the element. */
     --td-border-bottom: 1px solid #555555;
     --th-border-bottom: 1px solid #555555;
@@ -2741,6 +2749,8 @@ editor-button ~ speak-button #speakBtn {
   --hr-background: #555555;
   --html-background-color: #222222; /* Set the color for the background of the element. */
   --input-type-checkbox-filter: invert(100%) hue-rotate(18deg) brightness(1.7);
+  --summary-color: #ffffff; /* Set the color for the background of the element. */
+  --summary-background-color: #2f2f2f; /* Set the color for the background of the element. */
   --tbody-tr-nth-child-even-background-color: #2a2a2a; /* Set the color for the background of the element. */
   --td-border-bottom: 1px solid #555555;
   --th-border-bottom: 1px solid #555555;
@@ -2834,10 +2844,14 @@ dataType {
   box-shadow: var(--data-type-box-shadow);
 }
 
-details > summary {
-  background-color: var(
-    --details-summary-background-color
+details[open] > summary {
+  background: var(
+    --summary-background-color
   ); /* Set the color for the background of the element. */
+  color: var(--summary-color); /* Set the color for the text of the element. */
+  border: 2px solid #007fff;
+  -webkit-box-shadow: var(--details-summary-hover-box-shadow);
+  box-shadow: var(--details-summary-hover-box-shadow);
 }
 
 details > summary:hover {

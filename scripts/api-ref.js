@@ -183,6 +183,33 @@ customElements.define(
   DdAuthToken
 ); /** Define a custom element dd-auth-token and assign it a class DdAuthToken. */
 
+/** Authorization API parameter. */
+class DtAuthorization extends HTMLElement {
+  /** Declare a class DtAuthorization that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML += `
+    Authorization <da-string/>
+    `;
+  }
+}
+customElements.define(
+  "dt-authorization",
+  DtAuthorization
+); /** Define a custom element dt-authorization and assign it a class DtAuthorization. */
+
+class DdAuthorization extends HTMLElement {
+  /** Declare a class DdAuthorization that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML += `
+    HTTP Basic Auth credentials. Use your account identifier as the username and the API key secret as the password.<br/>Example: <code>"Basic &lt;base64_credentials>"</code>.
+    `;
+  }
+}
+customElements.define(
+  "dd-authorization",
+  DdAuthorization
+); /** Define a custom element dd-authorization and assign it a class DdAuthorization. */
+
 /** boot API parameter. */
 class DtBoot extends HTMLElement {
   /** Declare a class DtBoot that defines a type of logic for a custom element. */
@@ -1391,7 +1418,7 @@ class DtOwner extends HTMLElement {
   /** Declare a class DtOwner that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
-    owner <da-string/>
+    owner <da-object/>
     `;
   }
 }
@@ -2619,7 +2646,7 @@ class DdUsername extends HTMLElement {
   /** Declare a class DdUsername that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
-    An identifier used by a person with an access to the <main-resource-name></main-resource-name>.<br/>Example: <code>"johndoe"</code>.
+    An identifier used by a person with access to the <main-resource-name></main-resource-name>.<br/>Example: <code>"johndoe"</code>.
     `;
   }
 }
@@ -2731,6 +2758,75 @@ customElements.define(
   "t-http-code-200",
   THTTPCode200
 ); /** Define a custom element t-http-code-200 and assign it a class THTTPCode200. */
+
+/** Path Parameters. */
+class TPathParameters extends HTMLElement {
+  /** Declare a class TPathParameters that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+    Path Parameters
+    `;
+  }
+}
+customElements.define(
+  "t-path-parameters",
+  TPathParameters
+); /** Define a custom element t-path-parameters and assign it a class TPathParameters. */
+
+class LiPathParameters extends HTMLElement {
+  /** Declare a class LiPathParameters that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<a href="#path-parameters" title="Navigate to the Path Parameters Section">
+  <t-path-parameters></t-path-parameters>
+</a>
+`;
+  }
+}
+customElements.define(
+  "li-path-parameters",
+  LiPathParameters
+); /** Define a custom element t-path-parameters and assign it a class LiPathParameters. */
+
+const liPathParameters = document.querySelector("#li-path-parameters");
+if (liPathParameters) {
+  liPathParameters.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("li-path-parameters")
+  );
+}
+
+class PathParametersHeading extends HTMLElement {
+  /** Declare a class PathParametersHeading that defines a type of logic for a custom element. */
+  connectedCallback() {
+    this.innerHTML = `
+<h2 class="speak" id="path-parameters-heading">
+  <t-path-parameters></t-path-parameters>
+</h2>
+    `;
+  }
+}
+customElements.define(
+  "path-parameters-heading",
+  PathParametersHeading
+); /** Define a custom element t-path-parameters and assign it a class PathParametersHeading. */
+
+const pathParameters = document.querySelector("#path-parameters");
+if (pathParameters) {
+  pathParameters.insertAdjacentElement(
+    "afterbegin",
+    document.createElement("path-parameters-heading")
+  );
+}
+
+const hPathParameters = document.querySelector("#path-parameters h2");
+if (hPathParameters) {
+  pathParameters.setAttribute("aria-labelledby", hPathParameters.id);
+  const p = document.createElement("p");
+  p.textContent =
+    "Parameters included in the URL path to identify the specific resource.";
+  hPathParameters.insertAdjacentElement("afterend", p);
+}
 
 /** Request headers. */
 class TRequestHeaders extends HTMLElement {
@@ -3378,7 +3474,7 @@ class Sc200Dsc extends HTMLElement {
   /** Declare a class Sc200Dsc that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.1" target="_blank" rel="noopener noreferrer">The request has succeeded.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.1" target="_blank" rel="noopener noreferrer" class="hover-blue">The request has succeeded.</a>
     `;
   }
 }
@@ -3407,7 +3503,7 @@ class Sc201Dsc extends HTMLElement {
   /** Declare a class Sc201Dsc that defines a type of logic for a custom element. */
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.2" target="_blank" rel="noopener noreferrer">The request has been fulfilled and resulted in a new resource being created.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.2" target="_blank" rel="noopener noreferrer" class="hover-blue">The request has been fulfilled and resulted in a new resource being created.</a>
     `;
   }
 }
@@ -3435,7 +3531,7 @@ if (sc201) {
 class Sc204Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.5" target="_blank" rel="noopener noreferrer">The request was completed successfully,<br />there is no additional content to send.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.3.5" target="_blank" rel="noopener noreferrer" class="hover-blue">The request was completed successfully,<br />there is no additional content to send.</a>
     `;
   }
 }
@@ -3457,7 +3553,7 @@ if (sc204) {
 class Sc400Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.1" target="_blank" rel="noopener noreferrer">The server cannot process the request<br />
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.1" target="_blank" rel="noopener noreferrer" class="hover-blue">The server cannot process the request<br />
     because a client error has been detected.</a>
     `;
   }
@@ -3480,7 +3576,7 @@ if (sc400) {
 class Sc403Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.4" target="_blank" rel="noopener noreferrer">The server understood the request<br />
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.4" target="_blank" rel="noopener noreferrer" class="hover-blue">The server understood the request<br />
     and does not authorize it.</a>
     `;
   }
@@ -3503,7 +3599,7 @@ if (sc403) {
 class Sc404Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.5" target="_blank" rel="noopener noreferrer">The server cannot find the requested resource or route.</a>
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.5.5" target="_blank" rel="noopener noreferrer" class="hover-blue">The server cannot find the requested resource or route.</a>
     `;
   }
 }
@@ -3525,7 +3621,7 @@ if (sc404) {
 class Sc500Dsc extends HTMLElement {
   connectedCallback() {
     this.innerHTML += `
-    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.6.1" target="_blank" rel="noopener noreferrer">The server encountered an unexpected condition which prevented it
+    <a href="https://www.rfc-editor.org/info/rfc9110/#section-15.6.1" target="_blank" rel="noopener noreferrer" class="hover-blue">The server encountered an unexpected condition which prevented it
    from fulfilling the request.</a>
     `;
   }

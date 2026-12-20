@@ -58,6 +58,18 @@ window.addEventListener("scroll", () => {
   }
 });
 
+/** Dynamic attributes applied to each <summary> element based on its state. */
+const details = document.querySelectorAll("details");
+for (let x of details) {
+  const summary = x.querySelector("summary");
+  summary.title = "Click to expand";
+  x.addEventListener("toggle", () => {
+    const open = x.open;
+    summary.setAttribute("aria-expanded", String(open));
+    summary.title = open ? "Click to collapse" : "Click to expand";
+  });
+}
+
 /** The table customization. */
 const tableLinks = document.querySelectorAll("table a");
 for (let x of tableLinks) {
@@ -122,6 +134,17 @@ if (notes) {
     /** Define the "Note" web component content. */
     x.innerHTML =
       `<img alt="" title="Note" name="note" class="img-inline" src="/docs/assets/note.jpg" />&nbsp;<strong>Note</strong>` +
+      x.innerHTML;
+  }
+}
+
+/** The "Warning" web component. */
+const warnings = document.getElementsByTagName("warning");
+if (warnings) {
+  for (let x of warnings) {
+    /** Define the "Warning" web component content. */
+    x.innerHTML =
+      `<img alt="" title="Warning" name="warning" class="img-inline" src="/docs/assets/warning.png" />&nbsp;<strong>Warning</strong>` +
       x.innerHTML;
   }
 }

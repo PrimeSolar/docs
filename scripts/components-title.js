@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
       this.insertAdjacentHTML(
         "beforeend",
         `
-      <a href="https://primesolar.github.io/docs/">Real&Mate Documentation</a>
+      <a href="https://primesolar.github.io/docs/" class="hover-blue">Real&Mate Documentation</a>
     `
       );
     }
@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
       this.insertAdjacentHTML(
         "beforeend",
         `
-      <a href="https://primesolar.github.io/docs/api-reference">API Reference</a>
+      <a href="https://primesolar.github.io/docs/api-reference" class="hover-blue">API Reference</a>
     `
       );
     }
@@ -245,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tableOfContents = document.querySelector("#toc");
   if (tableOfContents) {
     tableOfContents.insertAdjacentElement(
-      "afterbegin",
+      "beforebegin",
       document.createElement("table-of-contents-heading")
     );
   }

@@ -7,7 +7,7 @@
  * ensuring the interface is visually appealing.
  *
  * Click tumbler to toggle "light" and "dark" classes.
- * If a class is not presented, determines prefered theme based on the OS or web browser color scheme.
+ * If a class is not presented, determines preferred theme based on the OS or web browser color scheme.
  * If OS and web browser color scheme aren't supported, it sets the light theme.
  *
  * Copyright © Vladislav Kazantsev
@@ -23,6 +23,12 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  /**
+   * The script includes detailed commentaries
+   * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+   * to show intentional logic decisions,
+   * and to improve maintainability.
+   */
   const switchy = document.getElementById("switchy");
 
   function moveIndicator() {

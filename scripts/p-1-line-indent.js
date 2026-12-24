@@ -17,13 +17,15 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   /**
-   * The script includes detailed comments
-   * to support stakeholders with varying JS knowledge.
+   * The script includes detailed commentaries
+   * to support stakeholders with varying levels of JS (JavaScript) knowledge,
+   * to show intentional logic decisions,
+   * and to improve maintainability.
    */
   const p = document.getElementsByTagName("p");
   for (let x of p) {
-    if (x.closest(".center") === null) {
-      x.innerHTML = "&nbsp;&nbsp;" + x.innerHTML;
+    if (x.closest(".center") === null && x.closest("summary") === null) {
+      x.innerHTML = "&nbsp;&nbsp;" + x.innerHTML.trim();
     }
   }
 });

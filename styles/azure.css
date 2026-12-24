@@ -216,10 +216,7 @@ codeblock {
   display: block; /* Specify the display behavior of the element. */
   margin: 21px 0; /* Set the thickness for the margin area of the element. */
   border: none;
-  padding-top: 5px; /* Set the thickness for the top padding area of the element. */
-  padding-right: 5px; /* Set the thickness for the right padding area of the element. */
-  padding-bottom: 5px; /* Set the thickness for the bottom padding area of the element. */
-  padding-left: 5px; /* Set the thickness for the left padding area of the element. */
+  padding: 29px 5px; /* Set the thickness for the padding area of the element. */
   word-wrap: break-word; /* Allow breaking long words. */
   color: #318ce7; /* Set the color for the text of the element. */
   font-size: 16px; /* Set the font size for the text of the element. */
@@ -268,6 +265,7 @@ codeblock > button {
 }
 
 codeblock > pre {
+  margin: 0;
   white-space: pre-wrap;
 }
 
@@ -340,6 +338,7 @@ dataType {
   font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
   font-size: 14px; /* Set the font size of the element. */
   margin: 0 0 0 7px; /* Set the thickness for the margin area of the element. */
+  border: 1px solid transparent; /* Added to prevent layout shift when switching to optional */
   padding-top: 3px; /* Set the thickness for the top padding area of the element. */
   padding-right: 4px; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 3px; /* Set the thickness for the bottom padding area of the element. */
@@ -353,6 +352,16 @@ dataType {
 
 dataType dataType {
   display: none; /* Specify the display behavior of the element. */
+}
+
+da-required dataType {
+  background-color: #c0375b;
+}
+
+da-optional dataType {
+  border: 1px solid #575757;
+  background-color: #ffffff;
+  color: #575757;
 }
 
 dd {
@@ -434,9 +443,9 @@ details > summary {
   -o-border-radius: 5px; /* For older versions of Opera. */
   border-radius: 5px; /* Standard property for border radius. */
   /* Set an effect of a transition for the element. */
-  -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
-  -o-transition: 0.25s; /* For older versions of Opera. */
-  transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
+  -webkit-transition: 0.25s box-shadow; /* For older versions of Chrome and Safari. */
+  -o-transition: 0.25s box-shadow; /* For older versions of Opera. */
+  transition: 0.25s box-shadow; /* Standard syntax for modern browsers (widely supported). */
 }
 
 @media (max-width: 430px) {
@@ -727,8 +736,9 @@ li > a:hover {
   text-decoration: none; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
 }
 
-/* Notes highlight information by separating it from the regular, main content. */
-note {
+/* Notes and warnings highlight information by separating it from the regular, main content. */
+note,
+warning {
   display: block; /* Specify the display behavior of the element. */
   margin: 21px 0; /* Set the thickness for the margin area of the element. */
   border: 2px solid #007fff; /* Set the width, the style, and the color for the border of the element. */
@@ -743,16 +753,19 @@ note {
   border-radius: 5px; /* Standard property for border radius. */
 }
 
-note > ul {
+note > ul,
+warning > ul {
   margin: 0.5vh 0; /* Set the thickness for the margin area of the element. */
 }
 
-note > p {
+note > p,
+warning > p {
   font-size: 16px; /* Set the font size for the text of the element. */
   margin: 10px 0; /* Set the thickness for the margin area of the element. */
 }
 
-note > pre {
+note > pre,
+warning > pre {
   margin: 0; /* Set the thickness for the margin area of the element. */
 }
 
@@ -1061,6 +1074,15 @@ th {
   padding-left: 5px; /* Set the thickness for the left padding area of the element. */
 }
 
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table-wrap table {
+  width: auto;
+}
+
 ul {
   margin-top: 10px; /* Set the size for the top margin of the element. */
 
@@ -1100,7 +1122,7 @@ ol p {
 }
 
 .expected-outcome {
-  border-left: 3px solid #d0d7de;
+  border-left: 1px solid #5f777a;
   padding-left: 0.75rem;
   margin: 0.5rem 0 1rem;
 }
@@ -1219,10 +1241,14 @@ ol p {
   margin-top: 10vh; /* Set the size for the top margin of the element. */
 }
 
+.flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
 .list-link {
-  display: block; /* Specify the display behavior of the element. */
-  margin-top: 20px; /* Set the size for the top margin of the element. */
-  margin-bottom: 20px; /* Set the size for the bottom margin of the element. */
   padding-top: 0; /* Set the thickness for the top padding area of the element. */
   padding-right: 0; /* Set the thickness for the right padding area of the element. */
   padding-bottom: 0; /* Set the thickness for the bottom padding area of the element. */
@@ -1232,8 +1258,12 @@ ol p {
   text-decoration: underline; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
 }
 
-.list-link:hover {
+.hover-blue:hover {
   color: #318ce7; /* Set the color for the text of the element. */
+}
+
+.methods {
+  margin: 21px 0 0;
 }
 
 #cards {
@@ -1611,9 +1641,10 @@ h1.title {
   height: 45px; /* Set the height of the element. */
   z-index: 1; /* Set the stacking order of the element. */
   opacity: 0; /* Set the opacity of the element. */
+  visibility: hidden;
+  pointer-events: none; /* Control the element's response to pointer events. */
   font-size: 16px; /* Set the font size for the text of the element. */
   text-decoration: none; /* Specify the decoration applied to the text of the element, affecting its visual presentation. */
-  cursor: pointer;
 
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: 50%; /* For older versions of Chrome and Safari. */
@@ -1644,8 +1675,10 @@ h1.title {
 
 .to-top.active {
   bottom: 80px; /* Position the element relative to the bottom edge of its nearest positioned ancestor. */
-  pointer-events: auto; /* Control the element's response to pointer events. */
   opacity: 1; /* Set the opacity of the element. */
+  visibility: visible;
+  cursor: pointer;
+  pointer-events: auto; /* Control the element's response to pointer events. */
 }
 
 .w3c {
@@ -2142,6 +2175,7 @@ nav-links-doc-main-page a {
   dl code,
   best-practices,
   note,
+  warning,
   #copyright {
     color: #000000;
   }
@@ -2492,6 +2526,7 @@ editor-button ~ speak-button #speakBtn {
   -webkit-transition: 0.25s; /* For older versions of Chrome and Safari. */
   -o-transition: 0.25s; /* For older versions of Opera. */
   transition: 0.25s; /* Standard syntax for modern browsers (widely supported). */
+  animation: brighten 1s;
 }
 
 #screenshotBtn:hover {
@@ -2505,6 +2540,7 @@ editor-button ~ speak-button #speakBtn {
   display: block; /* Specify the display behavior of the element. */
   position: relative; /* Specify the positioning method for the element. */
   width: 100%; /* Set the width of the element. */
+  animation: brighten 1s;
 }
 
 #downloadPageAsHTMLContainerRelative:hover {
@@ -2919,7 +2955,7 @@ th {
   vertical-align: middle;
 }
 
-.center:hover {
+summary.center:hover {
   -webkit-box-shadow: var(--class-center-hover-box-shadow);
   box-shadow: var(--class-center-hover-box-shadow);
 }

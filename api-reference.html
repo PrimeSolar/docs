@@ -75,11 +75,19 @@
         "@context": "https://schema.org",
         "@type": "APIReference",
         "name": "Real&Mate API Reference",
+        "headline": "Real&Mate API Reference",
         "description": "The main page of the Real&Mate API reference. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev.",
+        "image": "https://raw.githubusercontent.com/PrimeSolar/docs/refs/heads/main/assets/logo-transparent.jpg",
         "url": "https://primesolar.github.io/docs/api-reference",
         "author": {
           "@type": "Person",
-          "name": "Vladislav Kazantsev"
+          "name": "Vladislav Kazantsev",
+          "url": "https://primesolar.github.io/technical-writer/",
+          "jobTitle": "Senior Technical Writer & Documentation Engineer",
+          "sameAs": [
+            "https://github.com/PrimeSolar",
+            "https://www.linkedin.com/in/pepsico/"
+          ]
         }
       }
     </script>
@@ -110,20 +118,48 @@
     </div>
 
     <main>
-      <!-- prettier-ignore -->
-      <p class="text-center speak">
-        Real&Mate's API (Application Programming Interface) powers its business platform by enabling seamless integration across multiple service layers. Behind this API is a sophisticated software layer connecting and optimizing communications networks around the world to allow your users to buy, sell and rent real estate with security and reliability.
+      <p class="speak">
+        Real&Mate's API (Application Programming Interface) powers its business
+        platform by enabling seamless integration across multiple service
+        layers, providing a centralized interface for managing real estate
+        processes. The API provides methods for managing platform data,
+        including application settings, real estate records, advertisements,
+        agencies, accounts, roles, and logs. Use these routes to create, update,
+        and retrieve useful data across the platform.
       </p>
 
-      <a href="pages/api-ref/api-glossary.html" class="list-link"
-        >API Glossary</a
-      >
-      <a href="pages/api-ref/api-usage.html" class="list-link">API Usage</a>
-      <a href="pages/api-ref/webhooks.html" class="list-link">Webhooks</a>
+      <p class="speak">
+        All routes in the Real&Mate API require HTTP Basic authentication. For
+        detailed instructions on configuring credentials and managing API keys,
+        see the
+        <a
+          href="pages/api-ref/api-usage.html#authenticate-with-http"
+          class="hover-blue"
+          >Authenticate with HTTP</a
+        >
+        section. To learn how Real&Mate authenticates outbound webhook requests,
+        visit the
+        <a href="pages/api-ref/webhooks.html" class="hover-blue">Webhooks</a>
+        page.
+      </p>
+      <div class="flex-column-center">
+        <a href="pages/api-ref/api-glossary.html" class="list-link hover-blue"
+          >API Glossary</a
+        >
+        <a href="pages/api-ref/api-usage.html" class="list-link hover-blue"
+          >API Usage</a
+        >
+        <a href="pages/api-ref/webhooks.html" class="list-link hover-blue"
+          >Webhooks</a
+        >
+      </div>
 
-      <div id="methods">
+      <div class="methods">
         <details class="no-user-details">
-          <summary>Application Management</summary>
+          <summary>
+            Application Management
+            <p>Manage application settings</p>
+          </summary>
           <ul>
             <li>
               <a href="pages/api-ref/app-mgmt/get-realandmate-v1.html"
@@ -138,7 +174,7 @@
             </li>
             <li>
               <a
-                href="pages/api-ref/app-mgmt/get-realandmate-v1-acts-application-reboot.html"
+                href="pages/api-ref/app-mgmt/post-realandmate-v1-acts-application-reboot.html"
                 >Reboot the Application</a
               >
             </li>
@@ -151,7 +187,10 @@
         </details>
 
         <details>
-          <summary>Real Estate Management</summary>
+          <summary>
+            Real Estate Management
+            <p>Create, delete, and retrieve property records</p>
+          </summary>
           <ul>
             <li class="no-user">
               <a
@@ -187,7 +226,10 @@
         </details>
 
         <details>
-          <summary>Advertisement Management</summary>
+          <summary>
+            Advertisement Management
+            <p>Create and retrieve listing-related content</p>
+          </summary>
           <ul>
             <li>
               <a
@@ -205,11 +247,14 @@
         </details>
 
         <details class="no-user-details">
-          <summary>Application Logging</summary>
+          <summary>
+            Application Logging
+            <p>Inspect application events</p>
+          </summary>
           <ul>
             <li>
               <a
-                href="pages/api-ref/app-log/get-realandmate-v1-log-service.html"
+                href="pages/api-ref/app-log/get-realandmate-v1-log-service-log-entries.html"
                 >Retrieve the Application Log Entry Collection</a
               >
             </li>
@@ -217,7 +262,10 @@
         </details>
 
         <details>
-          <summary>Agency Management</summary>
+          <summary>
+            Agency Management
+            <p>Manage agency profiles</p>
+          </summary>
           <ul>
             <li>
               <a
@@ -228,14 +276,17 @@
             <li>
               <a
                 href="pages/api-ref/agency-mgmt/post-realandmate-v1-agency-service-agencies.html"
-                >Add an Agency</a
+                >Create an Agency Profile</a
               >
             </li>
           </ul>
         </details>
 
         <details class="no-user-details">
-          <summary>Account Management</summary>
+          <summary>
+            Account Management
+            <p>Manage user accounts</p>
+          </summary>
           <ul>
             <li>
               <a
@@ -265,7 +316,10 @@
         </details>
 
         <details class="no-user-details">
-          <summary>Role Management</summary>
+          <summary>
+            Role Management
+            <p>Retrieve user roles</p>
+          </summary>
           <ul>
             <li>
               <a
@@ -289,9 +343,9 @@
           target="_blank"
           rel="noopener noreferrer"
           title="W3C Validation Confirmation"
-          class="w3c-text"
+          class="w3c-text hover-blue"
         >
-          Verified by World Wide Web Consortium:&nbsp;
+          Verified by World Wide Web Consortium&nbsp;
         </a>
         <a
           href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fprimesolar.github.io%2Fdocs%2Fapi-reference.html&profile=css3svg&usermedium=all&warning=no&vextwarning=&lang=en"

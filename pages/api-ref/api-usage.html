@@ -75,11 +75,19 @@
         "@context": "https://schema.org",
         "@type": "APIReference",
         "name": "Real&Mate API Reference",
+        "headline": "Real&Mate API Reference",
         "description": "Information about the Real&Mate API usage. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev.",
+        "image": "https://raw.githubusercontent.com/PrimeSolar/docs/refs/heads/main/assets/logo-transparent.jpg",
         "url": "https://primesolar.github.io/docs/pages/api-ref/api-usage.html",
         "author": {
           "@type": "Person",
-          "name": "Vladislav Kazantsev"
+          "name": "Vladislav Kazantsev",
+          "url": "https://primesolar.github.io/technical-writer/",
+          "jobTitle": "Senior Technical Writer & Documentation Engineer",
+          "sameAs": [
+            "https://github.com/PrimeSolar",
+            "https://www.linkedin.com/in/pepsico/"
+          ]
         }
       }
     </script>
@@ -95,8 +103,8 @@
     </header>
 
     <main>
-      <nav>
-        <ul id="toc">
+      <nav id="toc">
+        <ul>
           <li><a href="#about-the-rest-api">About the REST API</a></li>
           <li><a href="#authenticate-with-http">Authenticate with HTTP</a></li>
           <li>
@@ -131,7 +139,7 @@
             they are generally referring to an API accessed using the HTTP
             protocol and its methods at a predefined set of URLs. These URLs
             represent various resources&nbsp;&mdash; any information accessed at
-            that location, that can be returned as JSON, HTML, or media. Often
+            that location that can be returned as JSON, HTML, or media. Often
             resources have one or more methods that can be performed on them
             over HTTP.
           </p>
@@ -167,6 +175,7 @@
             href="https://en.wikipedia.org/wiki/Basic_access_authentication"
             target="_blank"
             rel="noopener noreferrer"
+            class="hover-blue"
             >HTTP Basic authentication</a
           >. Requests to the Real&Mate API must include your credentials in the
           standard HTTP Authorization header, which ensures that only your
@@ -175,8 +184,8 @@
           browser history, and other systems.
         </p>
         <p>
-          For an interactive request, <code>curl</code> prompts for the API key
-          secret:
+          For an interactive request, <code>curl</code> prompts for the
+          <code class="entity">API Key Secret</code>:
         </p>
 
         <codeblock>
@@ -233,10 +242,13 @@ curl --user "500000:EXAMPLE721asv7token" \
         <note>
           <p>
             When using API key authentication with HTTP Basic authentication,
-            use your account identifier as the username and the API key's secret
-            as the password. Do not use the API key identifier in place of the
-            secret. The API key must be of the appropriate type for the
-            operation.
+            use your <code class="entity">Account Identifier</code> as the
+            username and the <code class="entity">API Key Secret</code> as the
+            password. Do not use the
+            <code class="entity">API Key Identifier</code> in place of the
+            <code class="entity">API Key Secret</code>. The
+            <code class="entity">API Key</code> must be of the appropriate type
+            for the operation.
           </p>
         </note>
       </section>
@@ -244,27 +256,38 @@ curl --user "500000:EXAMPLE721asv7token" \
       <section id="how-realandmates-api-uses-webhooks">
         <h2 class="speak">How Real&Mate's API Uses Webhooks</h2>
         <p>
-          <a href="webhooks.html">Webhooks</a> are user-defined HTTP callbacks
-          triggered by an event in a web application. Real&Mate uses webhooks to
-          let your application receive notifications about events, such as
-          adding a new real estate object or updating an existing one, without
-          repeatedly polling the API. Webhooks are delivered asynchronously, so
-          your application should not expect Real&Mate to wait on your
-          processing or rely on a single delivery attempt. For timeouts, retry
-          behavior, and deduplication, see
+          <a href="webhooks.html" class="hover-blue">Webhooks</a> are
+          user-defined HTTP callbacks triggered by an event in a web
+          application. Real&Mate uses webhooks to let your application receive
+          notifications about events, such as adding a new real estate object or
+          updating an existing one, without repeatedly polling the API. Webhooks
+          are delivered asynchronously, so your application should not expect
+          Real&Mate to wait on your processing or rely on a single delivery
+          attempt. For timeouts and retry behavior, see
           <a
-            href="/docs/pages/api-ref/webhooks.html#delivery-retries-and-deduplication"
-            >Delivery, Retries, and Deduplication</a
+            href="/docs/pages/api-ref/webhooks.html#reliability"
+            class="hover-blue"
+            >Reliability</a
           >.
         </p>
 
         <p>
           When a webhook event occurs, Real&Mate sends an HTTP request to the
-          URL you configured for your webhook. Each webhook request includes an
-          HTTP <code>Authorization</code> header with Basic Auth credentials.
-          Real&Mate does not expect your server to send credentials back; your
-          webhook handler should validate the incoming Basic Auth credentials
-          against <code>RM_ACCOUNT_ID</code> and <code>RM_API_KEY_SECRET</code>.
+          URL you configured for your webhook. Webhook requests are
+          authenticated using either an <code>Authorization</code> header (HTTP
+          Basic authentication) or an <code>X-RealMate-Signature</code> header
+          (HMAC-SHA256). A detailed procedure for generating an HMAC-SHA256
+          signature using the <code class="entity">raw request body</code> and
+          the <code class="entity">Webhook Secret</code> can be found in the
+          <a
+            href="/docs/pages/api-ref/webhooks.html#security-and-verification"
+            class="hover-blue"
+            >Security & Verification</a
+          >
+          section. Real&Mate does not expect your server to send credentials
+          back. Your webhook handler should validate the incoming Basic Auth
+          credentials against
+          <code>RM_ACCOUNT_ID</code> and <code>RM_API_KEY_SECRET</code>.
         </p>
         <p>
           Your application can perform the necessary processing and return any

@@ -75,11 +75,19 @@
         "@context": "https://schema.org",
         "@type": "APIReference",
         "name": "Real&Mate API Reference",
+        "headline": "Real&Mate API Reference",
         "description": "Information about Real&Mate webhook usage. Comprehensive documentation. Architected by senior technical writer Vladislav Kazantsev.",
+        "image": "https://raw.githubusercontent.com/PrimeSolar/docs/refs/heads/main/assets/logo-transparent.jpg",
         "url": "https://primesolar.github.io/docs/pages/api-ref/webhooks.html",
         "author": {
           "@type": "Person",
-          "name": "Vladislav Kazantsev"
+          "name": "Vladislav Kazantsev",
+          "url": "https://primesolar.github.io/technical-writer/",
+          "jobTitle": "Senior Technical Writer & Documentation Engineer",
+          "sameAs": [
+            "https://github.com/PrimeSolar",
+            "https://www.linkedin.com/in/pepsico/"
+          ]
         }
       }
     </script>
@@ -98,23 +106,26 @@
     </header>
 
     <main>
-      <nav>
-        <ul id="toc">
-          <li><a href="#why-use-webhooks">About Webhooks</a></li>
-          <li>
-            <a href="#delivery-retries-and-deduplication"
-              >Delivery, Retries, and Deduplication</a
-            >
-          </li>
+      <nav id="toc">
+        <ul>
+          <li><a href="#about-webhooks">About Webhooks</a></li>
           <li>
             <a href="#getting-started-with-real&mate-webhooks">
               Getting Started with Real&Mate Webhooks
             </a>
           </li>
+          <li><a href="#webhook-request">Webhook Request</a></li>
+          <li><a href="#supported-events">Supported Events</a></li>
+          <li>
+            <a href="#security-and-verification">Security & Verification</a>
+          </li>
+          <li>
+            <a href="#reliability">Reliability</a>
+          </li>
         </ul>
       </nav>
 
-      <section id="why-use-webhooks">
+      <section id="about-webhooks">
         <h2 class="speak">About Webhooks</h2>
         <p>
           Real&Mate is a real estate company. Real&Mate's API supports webhooks,
@@ -123,6 +134,7 @@
             href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol"
             target="_blank"
             rel="noopener noreferrer"
+            class="hover-blue"
             >HTTP</a
           >
           callbacks.
@@ -140,20 +152,34 @@
           occurs, Real&Mate sends an HTTP request to the URL you configured for
           the webhook. Real&Mate's request will include details of the event,
           such as the user identifier or real estate parameters. By default,
-          each webhook request includes an HTTP Authorization header with Basic
-          Auth credentials. Many other modern web services like GitHub and Slack
-          also make use of webhooks to communicate events.
+          Real&Mate uses HTTP Basic Auth for authentication, in which case each
+          request includes an <code>Authorization</code> header. Many other
+          modern web services like GitHub and Slack also make use of webhooks to
+          communicate events.
         </p>
 
         <p>
-          Real&Mate webhooks support both GET and POST requests. POST requests
-          send event details as a JSON payload, while GET requests pass event
-          details as query parameters. For example:
+          Real&Mate webhooks support POST requests. Event details are delivered
+          as a JSON payload. For example:
         </p>
 
         <codeblock>
           <pre>
-GET /realandmate/v1/webhook?event=object.created&id=12345
+POST /realandmate/v1/webhook
+</pre
+          >
+        </codeblock>
+
+        <codeblock>
+          <pre>
+{
+  "event": "event.type",
+  "id": "unique_event_id",
+  "data": {
+    "object_id": "id_of_the_resource",
+    "attribute": "value"
+  }
+}
 </pre
           >
         </codeblock>
@@ -165,144 +191,21 @@ GET /realandmate/v1/webhook?event=object.created&id=12345
         </p>
       </section>
 
-      <section id="delivery-retries-and-deduplication">
-        <h2 class="speak">Delivery, Retries, and Deduplication</h2>
-
-        <h3>Authentication</h3>
-        <p>
-          Real&Mate webhooks are authenticated by default with HTTP Basic Auth
-          using the same account identifier and API key secret as the REST API.
-          Header names use <code>RealMate</code> without the ampersand.
-        </p>
-        <codeblock>
-          <pre>
-curl --user "$ACCOUNT_ID:$API_KEY_SECRET" \
--H "Content-Type: application/json" \
--d '{"event":"object.created","id":12345}' \
-https://example.com/realandmate/v1/webhook
-</pre
-          >
-        </codeblock>
-        <note>
-          <p>
-            The webhook key has the same scope as the REST API key. Rotating the
-            key affects both webhooks and REST calls. For isolated webhook
-            access, request a dedicated webhook secret from Real&Mate support;
-            this secret can be used with HMAC-SHA256 signing instead of Basic
-            Auth, allowing key rotation without disrupting REST API access.
-          </p>
-        </note>
-        <p>
-          If a dedicated webhook secret is provisioned, you can instead
-          authenticate webhook requests with HMAC-SHA256 signing:
-        </p>
-        <codeblock>
-          <pre>
-curl -X POST \
--H "Content-Type: application/json" \
--H "X-RealMate-Signature: sha256=&lt;hex-hmac>" \
--d '{"event":"object.created","id":12345}' \
-https://example.com/realandmate/v1/webhook
-</pre
-          >
-        </codeblock>
-
-        <h3>Timeout</h3>
-        <p>
-          Real&Mate waits up to 5 seconds for a response. Any response with a
-          status code other than 2xx is treated as a failure.
-        </p>
-
-        <h3>Retries</h3>
-        <p>
-          Real&Mate makes 1 initial delivery attempt and, if it fails, up to 5
-          retries, 6 attempts total, at intervals of 10 seconds, 1 minute, 10
-          minutes, 1 hour, and 10 hours. After the final attempt, the event is
-          marked as failed and retained for 100 days.
-        </p>
-
-        <h3>Concurrency limits</h3>
-        <p>
-          Real&Mate does not impose a hard limit on the number of concurrent
-          webhook delivery attempts per account. The platform typically caps
-          total in-flight deliveries at 20 simultaneous requests per registered
-          webhook URL.
-        </p>
-
-        <h3>Best-practice back-pressure strategies</h3>
-        <ul>
-          <li>
-            <p>
-              <strong>Quick acknowledgement.</strong> Process the incoming
-              payload (store or enqueue) and return a 2xx status within 5
-              seconds. Do not perform long-running work before responding.
-            </p>
-          </li>
-          <li>
-            <p>
-              <strong>Queueing.</strong> Push the event data into a durable
-              message queue (for example, RabbitMQ, SQS, Kafka) or a background
-              job system. This decouples processing from the HTTP request path.
-            </p>
-          </li>
-          <li>
-            <p>
-              <strong>Rate limiting.</strong> If your downstream services have
-              stricter limits, implement an internal rate-limiter that consumes
-              events from the queue at a safe pace.
-            </p>
-          </li>
-          <li>
-            <p>
-              <strong>Circuit breaker.</strong> Detect repeated failures (for
-              example, 3 or more consecutive 5xx responses) and temporarily
-              pause pulling new events from the queue, allowing your service to
-              recover.
-            </p>
-          </li>
-          <li>
-            <p>
-              <strong>Idempotent processing.</strong> Use the
-              <code>X-RealMate-Event-Id</code>
-              header to guarantee that a retry does not produce duplicate side
-              effects, even when you process events asynchronously.
-            </p>
-          </li>
-        </ul>
-
-        <h3>Event identifier</h3>
-        <p>
-          Each event includes a unique identifier in
-          <code>X-RealMate-Event-Id</code>. The identifier is the same across
-          retries of the same event and can be used for deduplication.
-        </p>
-
-        <h3>Response semantics</h3>
-        <p>
-          Real&Mate only inspects the HTTP status code of your response. A 2xx
-          status indicates success; any other status is treated as a failure and
-          triggers retries. The response body is not acted upon, so you may
-          return any JSON payload (for example,
-          <code>{"status":"received"}</code>) or an empty body.
-        </p>
-      </section>
-
       <section id="getting-started-with-real&mate-webhooks">
         <h2 class="speak">Getting Started with Real&Mate Webhooks</h2>
-        <p>To start receiving webhook events in your application:</p>
+        <p>
+          To start receiving webhook events in your application, follow these
+          steps:
+        </p>
 
         <ol>
           <li>
             <p>
-              <strong>Create and register a webhook route handler</strong> for
-              the supported methods. Respond within 5 seconds. Before returning
-              a 2xx response, durably store or enqueue the event and its ID,
-              enforcing uniqueness atomically so retries don't create duplicate
-              work. Return 2xx only after storage succeeds; otherwise, return a
-              non-2xx status so Real&Mate can retry. Process long-running work
-              asynchronously from the stored event. Retain deduplication records
-              for at least 100 days after the most recent delivery, and longer
-              if events can be replayed after that.
+              <strong>Create a webhook route handler.</strong>
+              Develop a route on your server that can receive
+              <code>POST</code> requests, acknowledge receipt within 5 seconds
+              with a <code>2xx</code> status code, and process event data
+              asynchronously.
             </p>
           </li>
           <li>
@@ -324,9 +227,10 @@ https://example.com/realandmate/v1/webhook
           </li>
           <li>
             <p>
-              <strong>Secure your webhook route.</strong> Validate the Basic
-              Auth header before processing any event. If Real&Mate has
-              provisioned a dedicated webhook secret, you may instead use
+              <strong>Secure your webhook route.</strong> Validate the
+              <code>Authorization</code> header before processing any event. If
+              Real&Mate has provisioned a dedicated
+              <code class="entity">Webhook Secret</code>, you may instead use
               HMAC-SHA256 signature verification.
             </p>
           </li>
@@ -339,12 +243,14 @@ https://example.com/realandmate/v1/webhook
             href="https://curl.se/docs/manpage.html"
             target="_blank"
             rel="noopener noreferrer"
+            class="hover-blue"
             >curl</a
           >, or a desktop application like
           <a
             href="https://www.getpostman.com"
             target="_blank"
             rel="noopener noreferrer"
+            class="hover-blue"
             >Postman</a
           >.
         </p>
@@ -353,54 +259,110 @@ https://example.com/realandmate/v1/webhook
         <codeblock>
           <pre>
 require('dotenv').config();
+const crypto = require('crypto');
 const express = require('express');
 const app = express();
 const port = 3000;
-  
+
 /** Loaded from environment variables. */
 const AUTH_USER = process.env.RM_ACCOUNT_ID;
 const AUTH_PASS = process.env.RM_API_KEY_SECRET;
-  
+const WEBHOOK_SECRET = process.env.RM_WEBHOOK_SECRET;
+
 function basicAuth(req, res, next) {
   const auth = req.headers['authorization'];
   if (!auth) return res.status(401).send('Missing Authorization header');
-  
+
   const [type, credentials] = auth.split(' ');
   if (type !== 'Basic') return res.status(401).send('Invalid auth type');
-  
-  let decoded;
+
   try {
-    decoded = Buffer.from(credentials, 'base64').toString();
-  } catch {
-    return res.status(400).send('Malformed Base64 credentials');
-  }
-  
-  const separatorIndex = decoded.indexOf(':');
-  if (separatorIndex === -1) return res.status(400).send('Invalid Basic Auth format');
-  
-  const user = decoded.slice(0, separatorIndex);
-  const pass = decoded.slice(separatorIndex + 1);
-  
-  if (user === AUTH_USER && pass === AUTH_PASS) {
-    next();
-  } else {
+    const decoded = Buffer.from(credentials, 'base64').toString();
+    const [user, pass] = decoded.split(':');
+
+    if (user === AUTH_USER && pass === AUTH_PASS) {
+      return next();
+    }
     res.status(403).send('Invalid credentials');
+  } catch (e) {
+    res.status(400).send('Malformed credentials');
   }
 }
-  
+
+function verifyHmacSignature(req, res, next) {
+  const signature = req.get('X-RealMate-Signature');
+  if (!signature) return res.status(401).send('Missing X-RealMate-Signature header');
+
+  const providedSignature = signature.startsWith('sha256=')
+    ? signature.slice(7)
+    : signature;
+
+  const computedSignature = crypto
+    .createHmac('sha256', WEBHOOK_SECRET)
+    .update(req.rawBody)
+    .digest('hex');
+
+  try {
+    if (crypto.timingSafeEqual(Buffer.from(providedSignature), Buffer.from(computedSignature))) {
+      return next();
+    }
+    res.status(403).send('Invalid signature');
+  } catch (e) {
+    res.status(400).send('Signature verification failed');
+  }
+}
+
+/** Logic to support either Basic Auth or HMAC signing. */
+function authenticate(req, res, next) {
+  const hasBasic = req.headers['authorization'];
+  const hasHmac = req.get('X-RealMate-Signature');
+
+  if (hasBasic) return basicAuth(req, res, next);
+  if (hasHmac) return verifyHmacSignature(req, res, next);
+
+  res.status(401).send('Missing authentication credentials');
+}
+
 /** Webhook route. */
 const webhookPath = '/realandmate/v1/webhook';
 
-function handleWebhook(req, res) {
+async function handleWebhook(req, res) {
   const eventId = req.get('X-RealMate-Event-Id');
-  console.log('Received webhook:', req.method, eventId);
+  const payload = req.body;
 
-  res.sendStatus(204);
+  if (!eventId) {
+    return res.status(400).send('Missing X-RealMate-Event-Id header');
+  }
+
+  try {
+    /** 
+     * For reliability:
+     * 1. Check if eventId was already processed.
+     * 2. Store the event in a database or queue.
+     */
+    await mockStoreEvent(eventId, payload);
+    
+    console.log(`Event ${eventId} stored successfully. Processing asynchronously...`);
+    
+    /** Return 204 only after storage succeeds. */
+    res.sendStatus(204);
+  } catch (error) {
+    console.error('Storage failed:', error);
+    res.status(500).send('Internal Server Error');
+  }
 }
 
-app.get(webhookPath, basicAuth, handleWebhook);
-app.post(webhookPath, basicAuth, express.json({ limit: '1mb' }), handleWebhook);
-  
+/** Only POST is supported for webhooks. */
+app.post(
+  webhookPath,
+  express.json({
+    limit: '1mb',
+    verify: (req, res, buf) => { req.rawBody = buf; }
+  }),
+  authenticate,
+  handleWebhook
+);
+
 app.listen(port, () => {
   console.log(`Webhook server listening at http://localhost:${port}`);
 });
@@ -518,7 +480,8 @@ RM_API_KEY_SECRET=your_api_key_secret_here
             <p>
               <strong>Register webhook.</strong> Enter the deployment URL (for
               example, <code>https://example.com/realandmate/v1/webhook</code>)
-              in the Real&Mate portal under Webhook Settings.
+              in the Real&Mate portal under
+              <code class="entity">Webhook Settings</code>.
             </p>
             <div class="expected-outcome">
               <span class="expected-outcome-label">Expected outcome</span>
@@ -532,15 +495,25 @@ RM_API_KEY_SECRET=your_api_key_secret_here
             <p>
               <strong>Validate the route.</strong> Test the integration using
               <code>curl</code>
-              or Postman by sending a POST request with the Basic-Auth header to
-              ensure the handler processes requests correctly.
+              or Postman by sending a POST request with the Basic authentication
+              header to ensure the handler processes requests correctly.
             </p>
             <codeblock>
               <pre>
-curl -X POST \
+curl --user "$RM_ACCOUNT_ID:$RM_API_KEY_SECRET" \
 -H "Content-Type: application/json" \
--H "Authorization: Basic $(echo -n "$ACCOUNT_ID:$RM_API_KEY_SECRET" | base64)" \
--d '{"event":"object.created","id":12345}' \
+-H "User-Agent: RealMate-Webhook-Service/1.0" \
+-H "X-RealMate-Event-Id: evt_p12345" \
+-d '{
+  "event": "property.created",
+  "id": "evt_p12345",
+  "data": {
+    "id": "prop_67890",
+    "property_address": "123 Maple Avenue, Springfield",
+    "rental_price": "450000 USD",
+    "property_type": "Single-Family House"
+  }
+}' \
 https://example.com/realandmate/v1/webhook
 </pre
               >
@@ -555,6 +528,447 @@ https://example.com/realandmate/v1/webhook
             </div>
           </li>
         </ol>
+      </section>
+
+      <section id="webhook-request">
+        <h2>Webhook Request</h2>
+        <p>
+          All webhooks are delivered as <code>POST</code> requests with an
+          <code>application/json</code> payload.
+        </p>
+
+        <h3>Request Headers</h3>
+        <p>
+          Each request includes the following headers to help you identify and
+          verify the incoming data. Custom headers used by the Real&Mate API
+          omit the ampersand from the company name (using
+          <code>RealMate</code> instead of <code>Real&Mate</code>).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Header</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Content-Type</code></td>
+                <td class="center"><code>application/json</code></td>
+                <td><p>The media type of the request body.</p></td>
+                <td class="center">Mandatory</td>
+              </tr>
+              <tr>
+                <td><code>User-Agent</code></td>
+                <td class="center">
+                  <code>RealMate-Webhook-Service/1.0</code>
+                </td>
+                <td>
+                  <p>
+                    The identifier of requests coming from the Real&Mate
+                    platform.
+                  </p>
+                </td>
+                <td class="center">Mandatory</td>
+              </tr>
+              <tr>
+                <td><code>X-RealMate-Event-Id</code></td>
+                <td class="center"><code>&lt;event_id&gt;</code></td>
+                <td>
+                  <p>
+                    A unique identifier for the event, used for deduplication
+                    and idempotent processing.
+                  </p>
+                </td>
+                <td class="center">Mandatory</td>
+              </tr>
+              <tr>
+                <td><code>Authorization</code></td>
+                <td class="center"><code>Basic &lt;credentials&gt;</code></td>
+                <td>
+                  <p>
+                    HTTP Basic Auth credentials used to authenticate the
+                    request.
+                  </p>
+                </td>
+                <td class="center">Required for HTTP Basic Auth</td>
+              </tr>
+              <tr>
+                <td><code>X-RealMate-Signature</code></td>
+                <td class="center"><code>&lt;signature&gt;</code></td>
+                <td>
+                  <p>
+                    An HMAC-SHA256 signature used to verify the authenticity of
+                    the payload.
+                  </p>
+                </td>
+                <td class="center">Required for HMAC Signing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="supported-events">
+        <h2>Supported Events</h2>
+        <p>
+          You can subscribe to the following events in your developer dashboard.
+          Each event is sent as a JSON object containing the event type, a
+          unique identifier, and the relevant data object.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Description</th>
+                <th>Trigger</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Application Management -->
+              <tr>
+                <td><code>application.rebooted</code></td>
+                <td><p>The application has been rebooted.</p></td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="app-mgmt/get-realandmate-v1-acts-application-reboot.html"
+                      class="hover-blue"
+                      >Reboot the Application</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td><code>application.boot_source_changed</code></td>
+                <td><p>The application boot source was overridden.</p></td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="app-mgmt/patch-realandmate-v1.html"
+                      class="hover-blue"
+                      >One-Time Override Boot Source</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Real Estate Management -->
+              <tr>
+                <td><code>property.created</code></td>
+                <td><p>A new real estate object has been created.</p></td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="estate-mgmt/post-realandmate-v1-real-estate-service-objects.html"
+                      class="hover-blue"
+                      >Create a Real Estate Object</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td><code>property.deleted</code></td>
+                <td>
+                  <p>A real estate object was removed from the system.</p>
+                </td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="estate-mgmt/delete-realandmate-v1-real-estate-service-objects-object-id.html"
+                      class="hover-blue"
+                      >Delete a Real Estate Object</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Advertisement Management -->
+              <tr>
+                <td><code>advertisement.created</code></td>
+                <td><p>A new real estate advertisement was published.</p></td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="advertisement-mgmt/post-realandmate-v1-advertisement-service-advertisements.html"
+                      class="hover-blue"
+                      >Create an Advertisement</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Agency Management -->
+              <tr>
+                <td><code>agency.created</code></td>
+                <td><p>A new agency profile was created.</p></td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="agency-mgmt/post-realandmate-v1-agency-service-agencies.html"
+                      class="hover-blue"
+                      >Create an Agency Profile</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Account Management -->
+              <tr>
+                <td><code>account.settings_updated</code></td>
+                <td>
+                  <p>Global account management settings were modified.</p>
+                </td>
+                <td>
+                  <p>
+                    Triggered by the
+                    <a
+                      href="account-mgmt/patch-realandmate-v1-account-service.html"
+                      class="hover-blue"
+                      >Update Account Management Settings</a
+                    >
+                    method.
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="security-and-verification">
+        <h2>Security & Verification</h2>
+        <p>
+          To ensure that incoming requests are sent by Real&Mate and have not
+          been tampered with, those using HMAC-SHA256 authentication include a
+          signature. This allows your application to verify both the
+          authenticity of the sender and the integrity of the payload.
+        </p>
+
+        <h3>Verification Process</h3>
+        <p>
+          The signature is generated using the
+          <code class="entity">Webhook Secret</code> provided in your account
+          settings and the <code class="entity">raw request body</code>.
+        </p>
+
+        <h3>Implementation Steps:</h3>
+        <ol>
+          <li>
+            <p>
+              <strong>Retrieve the signature.</strong> Extract the value of the
+              <code>X-RealMate-Signature</code> header from the request.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Compute the HMAC.</strong> Using your
+              <code class="entity">Webhook Secret</code>, calculate the
+              HMAC-SHA256 hash of the
+              <code class="entity">raw request body</code> in JSON format.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Compare.</strong> Compare your computed hash with the
+              signature from the header using a constant-time string comparison
+              to prevent timing attacks. If they match, the request is
+              authentic.
+            </p>
+          </li>
+        </ol>
+        <warning>
+          <p>
+            A signature is only valid if you verify it against the
+            <code class="entity">raw request body</code>. Do not treat the
+            presence of the <code>X-RealMate-Signature</code> header as proof of
+            authentication. The hash must be computed and verified for every
+            request.
+          </p>
+        </warning>
+      </section>
+
+      <section id="reliability">
+        <h2 class="speak">Reliability</h2>
+
+        <h3>Authentication</h3>
+        <p>
+          Real&Mate provides two methods for authenticating webhook requests.
+          You may use either the default Basic Auth or the more secure
+          HMAC-SHA256 signing.
+        </p>
+
+        <h4>Option 1: HTTP Basic Auth (Default)</h4>
+        <p>
+          By default, webhooks are authenticated using the same account
+          identifier and <code class="entity">API Key Secret</code> as the REST
+          API. This approach is recommended for rapid prototyping and simple
+          integrations.
+        </p>
+        <note>
+          <p>
+            The <code class="entity">API Key Secret</code> used for webhooks
+            shares the same scope as the REST
+            <code class="entity">API Key Secret</code>. Rotating one affects
+            both.
+          </p></note
+        >
+        <codeblock>
+          <pre>
+curl --user "$RM_ACCOUNT_ID:$RM_API_KEY_SECRET" \
+-H "Content-Type: application/json" \
+-H "User-Agent: RealMate-Webhook-Service/1.0" \
+-H "X-RealMate-Event-Id: evt_p12345" \
+-d '{
+  "event": "property.created",
+  "id": "evt_p12345",
+  "data": {
+    "id": "prop_67890",
+    "property_address": "123 Maple Avenue, Springfield",
+    "rental_price": "450000 USD",
+    "property_type": "Single-Family House"
+  }
+}' \
+https://example.com/realandmate/v1/webhook
+</pre
+          >
+        </codeblock>
+        <h4>Option 2: HMAC-SHA256 Signing (Recommended)</h4>
+        <p>
+          For enhanced security and decoupled credential management, you can
+          request a dedicated <code class="entity">Webhook Secret</code> from
+          Real&Mate support. This enables authentication via the
+          <code>X-RealMate-Signature</code> header. This approach is recommended
+          for production environments and teams requiring isolated security
+          keys.
+        </p>
+        <note>
+          <p>
+            You can rotate your REST
+            <code class="entity">API Key Secret</code> without disrupting your
+            webhook integration.
+          </p>
+        </note>
+        <codeblock>
+          <pre>
+curl -X POST \
+-H "Content-Type: application/json" \
+-H "User-Agent: RealMate-Webhook-Service/1.0" \
+-H "X-RealMate-Event-Id: evt_p12345" \
+-H "X-RealMate-Signature: sha256=&lt;hex-hmac>" \
+-d '{
+  "event": "property.created",
+  "id": "evt_p12345",
+  "data": {
+    "id": "prop_67890",
+    "property_address": "123 Maple Avenue, Springfield",
+    "rental_price": "450000 USD",
+    "property_type": "Single-Family House"
+  }
+}' \
+https://example.com/realandmate/v1/webhook
+</pre
+          >
+        </codeblock>
+
+        <h3>Timeout</h3>
+        <p>
+          Real&Mate waits up to 5 seconds for a response. Any response with a
+          status code other than 2xx is treated as a failure.
+        </p>
+
+        <h3>Retries</h3>
+        <p>
+          Real&Mate makes 1 initial delivery attempt and, if it fails, up to 5
+          retries, 6 attempts total, at intervals of 10 seconds, 1 minute, 10
+          minutes, 1 hour, and 10 hours. After the final attempt, the event is
+          marked as failed and retained for 100 days.
+        </p>
+
+        <h3>Concurrency limits</h3>
+        <p>
+          Real&Mate does not impose a hard limit on the number of concurrent
+          webhook delivery attempts per account. The platform typically caps
+          total in-flight deliveries at 20 simultaneous requests per registered
+          webhook URL.
+        </p>
+
+        <h3>Best-practice back-pressure strategies</h3>
+        <ul>
+          <li>
+            <p>
+              <strong>Quick acknowledgement.</strong> Process the incoming
+              payload (store or enqueue) and return a 2xx status within 5
+              seconds. Do not perform long-running work before responding.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Queueing.</strong> Push the event data into a durable
+              message queue (for example, RabbitMQ, SQS, Kafka) or a background
+              job system. This decouples processing from the HTTP request path.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Rate limiting.</strong> If your downstream services have
+              stricter limits, implement an internal rate-limiter that consumes
+              events from the queue at a safe pace.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Circuit breaker.</strong> Detect repeated failures (for
+              example, 3 or more consecutive 5xx responses) and temporarily
+              pause pulling new events from the queue, allowing your service to
+              recover.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Idempotent processing.</strong> Use the
+              <code>X-RealMate-Event-Id</code>
+              header to guarantee that a retry does not produce duplicate side
+              effects, even when you process events asynchronously. To ensure
+              effective deduplication, retain processed event identifiers in
+              your system for at least 100 days.
+            </p>
+          </li>
+        </ul>
+
+        <h3>Event identifier</h3>
+        <p>
+          Each event includes a unique identifier in
+          <code>X-RealMate-Event-Id</code>. The identifier is the same across
+          retries of the same event and can be used for deduplication.
+        </p>
+
+        <h3>Response semantics</h3>
+        <p>
+          Real&Mate only inspects the HTTP status code of your response. A 2xx
+          status indicates success. Any other status is treated as a failure and
+          triggers retries. The response body is not acted upon, so you may
+          return any JSON payload (for example,
+          <code>{"status":"received"}</code>) or an empty body. This streamlined
+          response process ensures a reliable and efficient integration
+          experience.
+        </p>
       </section>
     </main>
 

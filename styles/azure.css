@@ -192,18 +192,15 @@ button:active {
 }
 
 code {
-  background-color: #373737; /* Set the color for the background of the element. */
-  color: #f7f7f7; /* Set the color for the text of the element. */
-  font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
+  color: #222222; /* Set the color for the text of the element. */
+  font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, "Lucida Console",
+    Consolas, monospace; /* Set the font family for the text of the element. */
   font-size: 100%; /* Set the font size for the text of the element. */
   line-height: 1.5; /* Set the vertical spacing between lines of text.
   Increased "line-height" improves readability.
   Unitless "line-height" scales proportionally with "font-size". */
-  padding-top: 4px; /* Set the thickness for the top padding area of the element. */
-  padding-right: 4px; /* Set the thickness for the right padding area of the element. */
-  padding-bottom: 4px; /* Set the thickness for the bottom padding area of the element. */
-  padding-left: 4px; /* Set the thickness for the left padding area of the element. */
-  color: #318ce7; /* Set the color for the text of the element. */
+  padding: 1px 4px; /* Set the thickness for the padding area of the element. */
+  border: 1px solid #d1d5db;
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: 5px; /* For older versions of Chrome and Safari. */
   -moz-border-radius: 5px; /* For older versions of Firefox. */
@@ -223,7 +220,8 @@ codeblock {
   line-height: 1.5; /* Set the vertical spacing between lines of text.
   Increased "line-height" improves readability.
   Unitless "line-height" scales proportionally with "font-size". */
-  font-family: Menlo, Monaco, "Lucida Console", Consolas, monospace; /* Set the font family for the text of the element. */
+  font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, "Lucida Console",
+    Consolas, monospace; /* Set the font family for the text of the element. */
   /* Set the border radius for the corners of the element. */
   -webkit-border-radius: 5px; /* For older versions of Chrome and Safari. */
   -moz-border-radius: 5px; /* For older versions of Firefox. */
@@ -265,8 +263,16 @@ codeblock > button {
 }
 
 codeblock > pre {
+  font-family: inherit;
   margin: 0;
   white-space: pre-wrap;
+}
+
+.entity {
+  font-weight: bold;
+  padding: 0;
+  background-color: transparent;
+  border-color: transparent;
 }
 
 comment-tag {
@@ -2635,8 +2641,9 @@ editor-button ~ speak-button #speakBtn {
   --a-color: #000000;
   --a-visited-color: #000000;
   --body-color: #222222;
-  --code-background-color: #eaeaea; /* Set the color for the background of the element. */
-  --code-color: #222222;
+  --code-background-color: #f1f5f9; /* Set the color for the background of the element. */
+  --code-border-color: #d1d5db;
+  --code-color: #318ce7;
   --codeblock-background-color: #f7f7f7; /* Set the color for the background of the element. */
   --codeblock-box-shadow: 0 4px 8px 0 #00000055;
   --data-type-box-shadow: 0 0.5px 8px 0 #0000001a, 0 3px 20px 0 #0000001a;
@@ -2648,7 +2655,7 @@ editor-button ~ speak-button #speakBtn {
   --input-type-checkbox-filter: invert(0) hue-rotate(0) brightness(1);
   --summary-color: #007fff; /* Set the color for the background of the element. */
   --summary-background-color: #f7f7f7; /* Set the color for the background of the element. */
-  --tbody-tr-nth-child-even-background-color: #f7f7f7; /* Set the color for the background of the element. */
+  --tbody-tr-nth-child-even-background-color: #f1f1f1; /* Set the color for the background of the element. */
   --td-border-bottom: 1px solid #dddddd;
   --th-border-bottom: 1px solid #dddddd;
   --th-border-left: 0.1px solid #f7f7f7;
@@ -2705,7 +2712,8 @@ editor-button ~ speak-button #speakBtn {
     --a-visited-color: #f7f7f7; /* Set the color for the text of the element. */
     --body-color: #f7f7f7; /* Set the color for the text of the element. */
     --code-background-color: #555555; /* Set the color for the background of the element. */
-    --code-color: #f7f7f7; /* Set the color for the text of the element. */
+    --code-border-color: #555555;
+    --code-color: #318ce7; /* Set the color for the text of the element. */
     --codeblock-background-color: #2a2a2a; /* Set the color for the background of the element. */
     --codeblock-box-shadow: 0 4px 8px 0 #ffffff55;
     --data-type-box-shadow: 0 0.5px 8px 0 #ffffff1a, 0 3px 20px 0 #ffffff1a;
@@ -2775,7 +2783,8 @@ editor-button ~ speak-button #speakBtn {
   --a-visited-color: #f7f7f7; /* Set the color for the text of the element. */
   --body-color: #f7f7f7; /* Set the color for the text of the element. */
   --code-background-color: #555555; /* Set the color for the background of the element. */
-  --code-color: #f7f7f7; /* Set the color for the text of the element. */
+  --code-border-color: #555555;
+  --code-color: #318ce7; /* Set the color for the text of the element. */
   --codeblock-background-color: #2a2a2a; /* Set the color for the background of the element. */
   --codeblock-box-shadow: 0 4px 8px 0 #ffffff55;
   --data-type-box-shadow: 0 0.5px 8px 0 #ffffff1a, 0 3px 20px 0 #ffffff1a;
@@ -2856,10 +2865,8 @@ body {
 }
 
 code {
-  background-color: var(
-    --code-background-color
-  ); /* Set the color for the background of the element. */
   color: var(--code-color); /* Set the color for the text of the element. */
+  border-color: var(--code-border-color);
 }
 
 codeblock {
@@ -2893,6 +2900,10 @@ details[open] > summary {
 details > summary:hover {
   -webkit-box-shadow: var(--details-summary-hover-box-shadow);
   box-shadow: var(--details-summary-hover-box-shadow);
+}
+
+.entity {
+  color: var(--body-color);
 }
 
 hr {
